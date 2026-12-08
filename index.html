@@ -185,7 +185,7 @@ var T = {
   sort1y:{en:"Sort: 1y",es:"Ordenar: 1a",fr:"Trier: 1a",de:"Sortieren: 1J",ru:"Сорт: 1г",pl:"Sortuj: 1r"},
   viewGraph:{en:"View Graph ↗",es:"Ver Gráfico ↗",fr:"Voir Graphique ↗",de:"Grafik Anzeigen ↗",ru:"График ↗",pl:"Wykres ↗"},
   itemChat:{en:"💬 Item Chat",es:"💬 Chat del Artículo",fr:"💬 Chat Objet",de:"💬 Gegenstand-Chat",ru:"💬 Чат Предмета",pl:"💬 Czat Przedmiotu"},
-  upgradeChat:{en:"Upgrade to Basic or higher to access chat",es:"Mejora a Básico o superior para acceder al chat",fr:"Passez à Basique ou supérieur pour accéder au chat",de:"Upgrade auf Basis oder höher für Chat-Zugang",ru:"Перейдите на Базовый или выше для доступа к чату",pl:"Ulepsz do Basic lub wyżej aby uzyskać dostęp do czatu"},
+  upgradeChat:{en:"Upgrade to Ultimate to access chat",es:"Mejora a Ultimate para acceder al chat",fr:"Passez à Ultimate pour accéder au chat",de:"Upgrade auf Ultimate für Chat-Zugang",ru:"Перейдите на Ultimate для доступа к чату",pl:"Ulepsz do Ultimate aby uzyskać dostęp do czatu"},
   noMessages:{en:"No messages yet — be the first!",es:"Aún no hay mensajes — ¡sé el primero!",fr:"Pas encore de messages — soyez le premier !",de:"Noch keine Nachrichten — sei der Erste!",ru:"Сообщений пока нет — будьте первым!",pl:"Brak wiadomości — bądź pierwszy!"},
   typeMessage:{en:"Type a message...",es:"Escribe un mensaje...",fr:"Écrire un message...",de:"Nachricht eingeben...",ru:"Введите сообщение...",pl:"Napisz wiadomość..."},
   send:{en:"Send",es:"Enviar",fr:"Envoyer",de:"Senden",ru:"Отправить",pl:"Wyślij"},
@@ -399,7 +399,7 @@ function GraphModal({ item, onClose, tier }) {
   const [customTo, setCustomTo] = useState("");
   const [showCustom, setShowCustom] = useState(false);
   const svgRef = useRef(null);
-  const isVIP = tier === "VIP+" || tier === "VIP";
+  const isVIP = tier === "Ultimate";
   const rangeDays = { "1W": 7, "1M": 30, "3M": 90, "6M": 180, "1Y": 365, "All": 9999 };
   if (data === null) {
     return (
@@ -472,7 +472,7 @@ function GraphModal({ item, onClose, tier }) {
           {isVIP ? (
             <button onClick={function(){setShowCustom(!showCustom);setHoverIdx(null)}} style={{ padding:"4px 12px",borderRadius:20,fontSize:12,fontWeight:600,cursor:"pointer",background:showCustom?rc+"22":"transparent",border:"1px solid "+(showCustom?rc:"rgba(255,255,255,0.1)"),color:showCustom?rc:"#6b7590"}}>Custom</button>
           ) : (
-            <span style={{ padding:"4px 12px",borderRadius:20,fontSize:11,color:"#2a3245",border:"1px solid rgba(255,255,255,0.05)",cursor:"default" }} title="VIP+ feature">Custom 🔒</span>
+            <span style={{ padding:"4px 12px",borderRadius:20,fontSize:11,color:"#2a3245",border:"1px solid rgba(255,255,255,0.05)",cursor:"default" }} title="Ultimate feature">Custom 🔒</span>
           )}
         </div>
         {showCustom && isVIP && (
@@ -662,8 +662,8 @@ function DetailPanel({ item, onGraph, user, tier, compareItems, setCompareItems,
     });
   }
 
-  var canAlert = tier === "Basic" || tier === "VIP" || tier === "VIP+";
-  var canExport = tier === "VIP+" || tier === "VIP";
+  var canAlert = tier === "Ultimate";
+  var canExport = tier === "Ultimate";
   if (!item) return (
     <div style={{ display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",height:"100%",gap:12,color:"#566078" }}>
       <span style={{ fontSize: 40 }}>◈</span>
@@ -699,7 +699,7 @@ function DetailPanel({ item, onGraph, user, tier, compareItems, setCompareItems,
       <button onClick={function(){onGraph(item)}} style={{ width:"100%",padding:"10px 14px",borderRadius:8,background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",color:"#aab4cc",fontSize:13,fontWeight:600,cursor:"pointer" }}>View Graph ↗</button>
 
       {/* Compare button — VIP */}
-      {(tier === "VIP" || tier === "VIP+") && compareItems && (
+      {tier === "Ultimate" && compareItems && (
         <div style={{ marginTop:8, display:"flex", gap:6 }}>
           {compareItems.find(function(c){ return c.name === item.name; }) ? (
             <button onClick={function(){ setCompareItems(compareItems.filter(function(c){ return c.name !== item.name; })); }} style={{ flex:1, padding:"8px 14px", borderRadius:8, background:"rgba(206,147,216,0.15)", border:"1px solid rgba(206,147,216,0.4)", color:"#ce93d8", fontSize:12, fontWeight:600, cursor:"pointer" }}>
@@ -729,7 +729,7 @@ function DetailPanel({ item, onGraph, user, tier, compareItems, setCompareItems,
           </button>
         ) : (
           <div style={{ padding:"9px 14px",borderRadius:8,background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",textAlign:"center",fontSize:11,color:"#2a3245" }}>
-            ⬇ Export CSV — <span style={{ color:"#ce93d8" }}>VIP+ feature</span>
+            ⬇ Export CSV — <span style={{ color:"#ffd24a" }}>Ultimate feature</span>
           </div>
         )}
       </div>
@@ -738,7 +738,7 @@ function DetailPanel({ item, onGraph, user, tier, compareItems, setCompareItems,
       <div style={{ marginTop:14,padding:"14px",borderRadius:10,background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)" }}>
         <div style={{ fontSize:12,fontWeight:700,color:"#aab4cc",marginBottom:10,display:"flex",alignItems:"center",gap:6 }}>
           🔔 Price Alerts
-          {!canAlert && <span style={{ fontSize:10,color:"#4fc3f7",marginLeft:"auto" }}>Basic+ feature</span>}
+          {!canAlert && <span style={{ fontSize:10,color:"#ffd24a",marginLeft:"auto" }}>Ultimate feature</span>}
         </div>
         {!canAlert ? (
           <div style={{ fontSize:11,color:"#2a3245",textAlign:"center",padding:"8px 0" }}>Set alerts when this item crosses a target price</div>
@@ -815,8 +815,10 @@ function sendMessage(itemName, text, displayName, tier) {
   ref.push({ text: filterProfanity(text), ts: Date.now(), name: displayName || "Guest", tier: tier || "Free" });
 }
 
-var TIER_COLORS = { "Free": "#8e99b3", "Basic": "#4fc3f7", "VIP": "#ce93d8", "VIP+": "#ffd24a" };
-var TIER_BADGES = { "Free": "", "Basic": "", "VIP": "⬡ ", "VIP+": "★ " };
+// Paid plans were merged into one $1 Ultimate plan (Dec 2026). Old Basic/VIP/VIP+ users count as Ultimate.
+function normTier(t) { return (t === "Ultimate" || t === "Basic" || t === "VIP" || t === "VIP+") ? "Ultimate" : "Free"; }
+var TIER_COLORS = { "Free": "#8e99b3", "Ultimate": "#ffd24a", "Basic": "#4fc3f7", "VIP": "#ce93d8", "VIP+": "#ffd24a" };
+var TIER_BADGES = { "Free": "", "Ultimate": "★ ", "Basic": "", "VIP": "⬡ ", "VIP+": "★ " };
 
 function ItemChat({ item, tier, user }) {
   const [msgs, setMsgs] = useState([]);
@@ -853,8 +855,8 @@ function ItemChat({ item, tier, user }) {
 
   if (!item) return null;
 
-  // Cooldown by tier: Free = 3600s (1/hr), Basic = 300s (5 min), VIP/VIP+ = 30s
-  var cdTime = tier === "Free" ? 3600 : tier === "Basic" ? 300 : 30;
+  // Cooldown by tier: Free = 3600s (1/hr), Ultimate = 30s
+  var cdTime = tier === "Free" ? 3600 : 30;
 
   function handleSend() {
     if (!input.trim() || cooldown > 0) return;
@@ -899,8 +901,7 @@ function ItemChat({ item, tier, user }) {
           style={{ padding:"8px 12px",borderRadius:6,background:!input.trim()||cooldown>0?"rgba(255,255,255,0.03)":"#ff7d3a",border:"none",color:!input.trim()||cooldown>0?"#566078":"#fff",fontSize:12,fontWeight:600,cursor:!input.trim()||cooldown>0?"not-allowed":"pointer" }}>Send</button>
       </div>
       {tier==="Free" && <div style={{ fontSize:10,color:"#2a3245",marginTop:4 }}>Free tier: 1 message per hour · {msgs.length} message{msgs.length!==1?"s":""}</div>}
-      {tier==="Basic" && <div style={{ fontSize:10,color:"#2a3245",marginTop:4 }}>Basic tier: 5 min cooldown · {msgs.length} message{msgs.length!==1?"s":""}</div>}
-      {(tier==="VIP"||tier==="VIP+") && <div style={{ fontSize:10,color:"#2a3245",marginTop:4 }}>{tier} tier: 30 sec cooldown · {msgs.length} message{msgs.length!==1?"s":""}</div>}
+      {tier==="Ultimate" && <div style={{ fontSize:10,color:"#2a3245",marginTop:4 }}>Ultimate: 30 sec cooldown · {msgs.length} message{msgs.length!==1?"s":""}</div>}
     </div>
   );
 }
@@ -1048,9 +1049,7 @@ function KofiUIDCopy({ uid }) {
 function SupportModal({ onClose, currentTier, setTier, user, onSignUp }) {
   const tiers = [
     { name: "Free", price: "$0", period: "forever", color: "#8e99b3", bg: "rgba(128,128,128,0.1)", border: "rgba(128,128,128,0.3)", features: ["Browse all 2,354+ items", "Search & filter by collection", "Price change tracking", "View price graphs", "Best Investments tab", "Item chat (1 per hour)", "1 giveaway ticket per entry"], link: null },
-    { name: "Basic", price: "$1", period: "/month", color: "#4fc3f7", bg: "rgba(79,195,247,0.1)", border: "rgba(79,195,247,0.4)", features: ["Everything in Free", "💰 Earn 10 G free every single day — 300 G delivered monthly just for listing", "🔔 Price alerts (set target prices)", "Priority data updates", "Item chat (5 min cooldown)", "10 giveaway tickets per entry"], link: "kofi" },
-    { name: "VIP", price: "$10", period: "/month", color: "#ce93d8", bg: "rgba(206,147,216,0.1)", border: "rgba(206,147,216,0.4)", features: ["Everything in Basic", "💰 Claim 67 G daily — 2,000 G sent straight to your account every month", "⬇ Export price history (CSV)", "Real-time price tracking", "Advanced analytics", "Item chat (30 sec cooldown)", "25 giveaway tickets per entry"], popular: true, link: "kofi" },
-    { name: "VIP+", price: "$25", period: "/month", color: "#ffd24a", bg: "rgba(255,210,74,0.1)", border: "rgba(255,210,74,0.4)", features: ["Everything in VIP", "💰 Bank 200 G every day — 6,000 G monthly, yours automatically", "API access", "Market trend predictions", "Item chat (30 sec cooldown)", "100 giveaway tickets per entry", "Early feature access"], link: "kofi" },
+    { name: "Ultimate", price: "$1", period: "/month", color: "#ffd24a", bg: "rgba(255,210,74,0.1)", border: "rgba(255,210,74,0.4)", features: ["Everything in Free", "🔔 Price alerts (set target prices)", "⬇ Export price history (CSV)", "Compare items side by side", "Custom graph date ranges", "Full weekly market report", "All collections in the heat map", "Item chat (30 sec cooldown)", "100 giveaway tickets per entry", "Early feature access"], popular: true, link: "kofi" },
   ];
   return (
     <div onClick={onClose} style={{ position:"fixed",inset:0,background:"rgba(0,0,0,0.85)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:300 }}>
@@ -1059,10 +1058,10 @@ function SupportModal({ onClose, currentTier, setTier, user, onSignUp }) {
           <h2 style={{ margin:"0 0 6px",fontSize:24,fontWeight:800,color:"#fff" }}>Support Us</h2>
           <p style={{ margin:0,fontSize:13,color:"#6b7590" }}>Choose a plan that works for you</p>
         </div>
-        <div className="s2-tiers" style={{ display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12 }}>
+        <div className="s2-tiers" style={{ display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:12 }}>
           {tiers.map(function(t){return(
             <div key={t.name} style={{ background:t.bg,border:"1px solid "+t.border,borderRadius:14,padding:"20px 16px",position:"relative",display:"flex",flexDirection:"column" }}>
-              {t.popular && <div style={{ position:"absolute",top:-10,left:"50%",transform:"translateX(-50%)",padding:"3px 12px",borderRadius:20,background:t.color,color:"#000",fontSize:10,fontWeight:700,letterSpacing:"0.05em" }}>MOST POPULAR</div>}
+              {t.popular && <div style={{ position:"absolute",top:-10,left:"50%",transform:"translateX(-50%)",padding:"3px 12px",borderRadius:20,background:t.color,color:"#000",fontSize:10,fontWeight:700,letterSpacing:"0.05em" }}>BEST VALUE</div>}
               {currentTier===t.name && <div style={{ position:"absolute",top:-10,left:"50%",transform:"translateX(-50%)",padding:"3px 12px",borderRadius:20,background:t.color,color:t.name==="Free"?"#fff":"#000",fontSize:10,fontWeight:700,letterSpacing:"0.05em" }}>CURRENT</div>}
               <div style={{ marginBottom:16 }}>
                 <div style={{ fontSize:13,fontWeight:700,color:t.color,letterSpacing:"0.05em",marginBottom:8 }}>{t.name}</div>
@@ -1145,7 +1144,7 @@ function SupportModal({ onClose, currentTier, setTier, user, onSignUp }) {
             💸 Pay on CashApp →
           </a>
           <div style={{ fontSize:10, color:"#566078", marginTop:10, lineHeight:1.6 }}>
-            Manual activation · Allow up to 24h · Basic $1 · VIP $10 · VIP+ $25
+            Manual activation · Allow up to 24h · Ultimate $1/month
           </div>
         </div>
 
@@ -1171,7 +1170,7 @@ function SupportModal({ onClose, currentTier, setTier, user, onSignUp }) {
             🔵 Pay on Venmo →
           </a>
           <div style={{ fontSize:10, color:"#566078", marginTop:10, lineHeight:1.6 }}>
-            Manual activation · Allow up to 24h · Basic $1 · VIP $10 · VIP+ $25
+            Manual activation · Allow up to 24h · Ultimate $1/month
           </div>
         </div>
         <div style={{ textAlign:"center",marginTop:12 }}>
@@ -1686,7 +1685,7 @@ function GiveawaysTab({ user, tier }) {
 
   function handleEnter(gType) {
     if (!user) return;
-    var tickets = tier==="VIP+"?100:tier==="VIP"?25:tier==="Basic"?10:1;
+    var tickets = tier==="Ultimate"?100:1;
     var endTime = getEndTime(gType);
     db.ref("giveaways/" + gType + "/entries/" + user.uid).set({
       name: user.displayName || user.email,
@@ -1710,7 +1709,7 @@ function GiveawaysTab({ user, tier }) {
     return parts.join(" ");
   }
 
-  var tickets = tier==="VIP+"?100:tier==="VIP"?25:tier==="Basic"?10:1;
+  var tickets = tier==="Ultimate"?100:1;
 
   return (
     <div style={{ padding:"28px" }}>
@@ -1718,7 +1717,7 @@ function GiveawaysTab({ user, tier }) {
       <p style={{ margin:"0 0 8px",fontSize:13,color:"#6b7590" }}>Enter for a chance to win in-game items. Higher tiers get more tickets!</p>
       <p style={{ margin:"0 0 14px",fontSize:11,color:"#ff7d3a",background:"rgba(255,125,58,0.08)",padding:"8px 12px",borderRadius:8,border:"1px solid rgba(255,125,58,0.15)" }}>ð If you win you will receive an email with details on how to receive your prize in game</p>
       <div style={{ marginBottom:24,display:"flex",gap:12,flexWrap:"wrap" }}>
-        {[{t:"Free",v:1,c:"#8e99b3"},{t:"Basic",v:10,c:"#ff5c69"},{t:"VIP",v:25,c:"#6690ff"},{t:"VIP+",v:100,c:"#ffd24a"}].map(function(x){return(
+        {[{t:"Free",v:1,c:"#8e99b3"},{t:"Ultimate",v:100,c:"#ffd24a"}].map(function(x){return(
           <span key={x.t} style={{ fontSize:11,padding:"4px 10px",borderRadius:20,background:tier===x.t?x.c+"33":x.c+"11",border:"1px solid "+(tier===x.t?x.c:x.c+"44"),color:x.c,fontWeight:tier===x.t?700:400 }}>{x.t}: {x.v} ticket{x.v!==1?"s":""}{tier===x.t?" ✓":""}</span>
         )})}
       </div>
@@ -2074,7 +2073,7 @@ function ClaimsAdminTab() {
             {msg && <div style={{ marginBottom:12,padding:"8px 12px",borderRadius:8,background:"rgba(61,220,132,0.15)",color:"#3ddc84",fontSize:12 }}>{msg.text}</div>}
             <div style={{ display:"flex",flexDirection:"column",gap:8 }}>
               {filtered.map(function(u) {
-                var tierColor = u.tier==="VIP+"?"#ffd24a":u.tier==="VIP"?"#6690ff":u.tier==="Basic"?"#ff5c69":"#8e99b3";
+                var uTier = normTier(u.tier); var tierColor = uTier==="Ultimate"?"#ffd24a":"#8e99b3";
                 return (
                   <div key={u.uid} style={{ background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.07)",borderRadius:10,padding:"12px 16px",display:"flex",justifyContent:"space-between",alignItems:"center" }}>
                     <div>
@@ -2082,13 +2081,11 @@ function ClaimsAdminTab() {
                       <div style={{ fontSize:12,color:"#8e99b3" }}>{u.email || u.uid}</div>
                     </div>
                     <div style={{ display:"flex",alignItems:"center",gap:8 }}>
-                      <span style={{ fontSize:11,padding:"3px 8px",borderRadius:20,background:tierColor+"22",color:tierColor,border:"1px solid "+tierColor+"44",fontWeight:600 }}>{u.tier || "Free"}</span>
-                      <select value={u.tier||"Free"} onChange={function(e){setUserTier(u.uid,e.target.value)}}
+                      <span style={{ fontSize:11,padding:"3px 8px",borderRadius:20,background:tierColor+"22",color:tierColor,border:"1px solid "+tierColor+"44",fontWeight:600 }}>{uTier}</span>
+                      <select value={uTier} onChange={function(e){setUserTier(u.uid,e.target.value)}}
                         style={{ padding:"6px 8px",background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:6,color:"#c6cede",fontSize:12,cursor:"pointer" }}>
                         <option value="Free">Free</option>
-                        <option value="Basic">Basic</option>
-                        <option value="VIP">VIP</option>
-                        <option value="VIP+">VIP+</option>
+                        <option value="Ultimate">Ultimate</option>
                       </select>
                     </div>
                   </div>
@@ -3007,7 +3004,7 @@ function FlipFinderPanel({ user, setTab, setSelected }) {
 
 // ─── Weekly Market Report ─────────────────────────────────────────────────────
 function WeeklyMarketReport({ tier }) {
-  var isVIP = tier === "VIP+" || tier === "VIP";
+  var isVIP = tier === "Ultimate";
   var today = new Date();
   var weekStart = new Date(today); weekStart.setDate(today.getDate() - today.getDay());
   var weekLabel = weekStart.toLocaleDateString("en-US", { month:"short", day:"numeric" }) + " – " + today.toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
@@ -3045,7 +3042,7 @@ function WeeklyMarketReport({ tier }) {
         <div>
           <h3 style={{ margin:0, fontSize:15, fontWeight:700, color:"#fff" }}>
             📋 Weekly Market Report
-            {!isVIP && <span style={{ marginLeft:8, fontSize:10, padding:"2px 8px", borderRadius:20, background:"rgba(206,147,216,0.15)", color:"#ce93d8", border:"1px solid rgba(206,147,216,0.3)" }}>VIP</span>}
+            {!isVIP && <span style={{ marginLeft:8, fontSize:10, padding:"2px 8px", borderRadius:20, background:"rgba(206,147,216,0.15)", color:"#ce93d8", border:"1px solid rgba(206,147,216,0.3)" }}>Ultimate</span>}
           </h3>
           <div style={{ fontSize:11, color:"#566078", marginTop:2 }}>{weekLabel}</div>
         </div>
@@ -3113,8 +3110,8 @@ function WeeklyMarketReport({ tier }) {
         </div>
         {!isVIP && (
           <div style={{ position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"center", flexDirection:"column", gap:8 }}>
-            <div style={{ fontSize:14, fontWeight:700, color:"#fff" }}>🔒 VIP Feature</div>
-            <div style={{ fontSize:12, color:"#8e99b3" }}>Upgrade to VIP to see the full weekly report</div>
+            <div style={{ fontSize:14, fontWeight:700, color:"#fff" }}>🔒 Ultimate Feature</div>
+            <div style={{ fontSize:12, color:"#8e99b3" }}>Upgrade to Ultimate to see the full weekly report</div>
           </div>
         )}
       </div>
@@ -3161,7 +3158,7 @@ function CollectionHeatMap({ setTab, tier }) {
                   return { bg:"rgba(255,92,105,0.22)",  border:"rgba(255,92,105,0.6)",   text:"#ff5c69" };
   }
 
-  var isVIP = tier === "VIP" || tier === "VIP+";
+  var isVIP = tier === "Ultimate";
 
   return (
     <div style={{ marginBottom:36 }}>
@@ -3169,7 +3166,7 @@ function CollectionHeatMap({ setTab, tier }) {
         <div>
           <h3 style={{ margin:0, fontSize:15, fontWeight:700, color:"#fff" }}>
             🗺 Collection Heat Map
-            {!isVIP && <span style={{ marginLeft:8, fontSize:10, padding:"2px 8px", borderRadius:20, background:"rgba(206,147,216,0.15)", color:"#ce93d8", border:"1px solid rgba(206,147,216,0.3)" }}>Full analysis — VIP</span>}
+            {!isVIP && <span style={{ marginLeft:8, fontSize:10, padding:"2px 8px", borderRadius:20, background:"rgba(206,147,216,0.15)", color:"#ce93d8", border:"1px solid rgba(206,147,216,0.3)" }}>Full analysis — Ultimate</span>}
           </h3>
           <p style={{ margin:"4px 0 0", fontSize:11, color:"#566078" }}>
             Average price trend per collection · click any tile to filter the market
@@ -3195,7 +3192,7 @@ function CollectionHeatMap({ setTab, tier }) {
               <div style={{ display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", height:"100%", gap:4 }}>
                 <div style={{ fontSize:16 }}>🔒</div>
                 <div style={{ fontSize:10, fontWeight:700, color:"#ce93d8" }}>#{rank} Hidden</div>
-                <div style={{ fontSize:9, color:"#566078" }}>VIP only</div>
+                <div style={{ fontSize:9, color:"#566078" }}>Ultimate only</div>
               </div>
             </div>
           );
@@ -3225,7 +3222,7 @@ function CollectionHeatMap({ setTab, tier }) {
       {!isVIP && (
         <div style={{ marginTop:10, textAlign:"center", fontSize:11, color:"#566078" }}>
           Top 3 best-performing collections hidden ·{" "}
-          <span style={{ color:"#ce93d8", cursor:"pointer" }}>Upgrade to VIP to unlock all →</span>
+          <span style={{ color:"#ce93d8", cursor:"pointer" }}>Upgrade to Ultimate to unlock all →</span>
         </div>
       )}
 
@@ -4115,21 +4112,19 @@ function CasesPanel({ lang }) {
 }
 
 function GoldPanel({ user, tier, setTab }) {
-  var [goldTab, setGoldTab] = React.useState("buy");
-  var tabs = [{id:"buy",label:"💳 Buy Gold"},{id:"earn",label:"💰 Earn Gold"}];
+  // Gold services moved off the tracker (Dec 2026). BuyGoldPanel / AllowancePanel are kept below but no longer shown.
   return(
-    <div>
-      <div style={{display:"flex",borderBottom:"1px solid rgba(255,255,255,0.07)",marginBottom:0}}>
-        {tabs.map(function(t){
-          var active = goldTab===t.id;
-          return(<div key={t.id} onClick={function(){setGoldTab(t.id);}} style={{padding:"12px 24px",cursor:"pointer",fontSize:13,fontWeight:active?600:400,color:active?"#fff":"#566078",borderBottom:active?"2px solid #ff7d3a":"2px solid transparent",marginBottom:-1,transition:"color 0.15s"}}>  {t.label}</div>);
-        })}
+    <div style={{padding:"48px 24px",display:"flex",justifyContent:"center"}}>
+      <div role="alert" style={{maxWidth:520,width:"100%",textAlign:"center",background:"rgba(255,92,105,0.07)",border:"1px solid rgba(255,92,105,0.35)",borderRadius:14,padding:"32px 28px"}}>
+        <div style={{fontSize:30,marginBottom:10}}>⚠</div>
+        <div style={{fontSize:19,fontWeight:700,color:"#fff",marginBottom:8}}>Gold services are unavailable here</div>
+        <div style={{fontSize:14,color:"#aab4cc",lineHeight:1.6}}>We're moving our gold services to another site. Buying and claiming gold on the Market Tracker is no longer available.</div>
+        <button onClick={function(){setTab("market")}} style={{marginTop:22,padding:"10px 22px",borderRadius:8,background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.12)",color:"#e9edf5",fontSize:13,fontWeight:600,cursor:"pointer"}}>Back to the market</button>
       </div>
-      {goldTab==="buy" && <BuyGoldPanel user={user} tier={tier} setTab={setTab} />}
-      {goldTab==="earn" && <AllowancePanel user={user} tier={tier} />}
     </div>
   );
 }
+
 function BuyGoldPanel({ user, tier, setTab }) {
   var RATES = {Free:0.0075,Basic:0.0075,VIP:0.005,"VIP+":0.0035};
   var rate = RATES[tier] || 0.0075;
@@ -4563,7 +4558,7 @@ function App() {
   const [showFeedback, setShowFeedback] = useState(false);
   const [tab, setTab] = useState(() => (typeof location !== "undefined" && location.hash === "#gold") ? "gold" : "market");
       React.useEffect(function(){ if(tab==='gold') SO2A.track('gold_tab'); }, [tab]);
-  const [tier, setTier] = useState(function(){ return localStorage.getItem("s2_tier") || "Free"; });
+  const [tier, setTier] = useState(function(){ return normTier(localStorage.getItem("s2_tier")); });
   const [user, setUser] = useState(null);
   const [showAdmin, setShowAdmin] = useState(false);
   const [lang, setLang] = useState(function(){ return localStorage.getItem('s2_lang') || 'en'; });
@@ -4602,7 +4597,7 @@ function App() {
         evaluateUserAlerts(u);
         db.ref("users/" + u.uid + "/tier").on("value", function(snap) {
           var t = snap.val();
-          if (t) { setTier(t); localStorage.setItem("s2_tier", t); }
+          var nt = normTier(t); setTier(nt); localStorage.setItem("s2_tier", nt);
         });
         // Check admin on login (retry once — the auth token can lag the DB socket right after session restore)
         (function checkAdmin(attempt) {
@@ -4658,7 +4653,7 @@ function App() {
       )}
       {showCompare && compareItems.length >= 2 && <ComparisonModal items={compareItems} onClose={function(){setShowCompare(false)}} />}
       {graphItem && <GraphModal item={graphItem} onClose={function(){setGraphItem(null)}} tier={tier} />}
-      {showSupport && <SupportModal onClose={function(){setShowSupport(false)}} currentTier={tier} setTier={function(t){setTier(t);localStorage.setItem("s2_tier",t)}} user={user} onSignUp={function(){setShowSupport(false);setTab("account")}} />}
+      {showSupport && <SupportModal onClose={function(){setShowSupport(false)}} currentTier={tier} setTier={function(t){var nt=normTier(t);setTier(nt);localStorage.setItem("s2_tier",nt)}} user={user} onSignUp={function(){setShowSupport(false);setTab("account")}} />}
       {showFeedback && <FeedbackModal onClose={function(){setShowFeedback(false)}} />}
 
       <div className="s2-header" style={{ borderBottom:"1px solid rgba(255,255,255,0.07)",padding:"20px 28px",display:"flex",alignItems:"center",justifyContent:"space-between" }}>

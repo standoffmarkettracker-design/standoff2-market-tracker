@@ -10,10 +10,9 @@
 
 const FIREBASE_DB = "https://standoff-2-tracker-default-rtdb.firebaseio.com";
 
+// One paid plan since Dec 2026: Ultimate, $1/month.
 function tierFromAmount(amount) {
-  if (amount >= 25) return "VIP+";
-  if (amount >= 10) return "VIP";
-  if (amount >= 1)  return "Basic";
+  if (amount >= 1) return "Ultimate";
   return null;
 }
 
