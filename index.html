@@ -4111,15 +4111,19 @@ function CasesPanel({ lang }) {
   );
 }
 
+const GOLD_SITE = "https://cheapstandoff2gold.com/";
+
 function GoldPanel({ user, tier, setTab }) {
-  // Gold services moved off the tracker (Dec 2026). BuyGoldPanel / AllowancePanel are kept below but no longer shown.
+  // Gold services moved off the tracker (Dec 2026) to cheapstandoff2gold.com. The Gold tab button opens that site;
+  // this panel only shows for visitors who arrive on /#gold. BuyGoldPanel / AllowancePanel are kept below but no longer shown.
   return(
     <div style={{padding:"48px 24px",display:"flex",justifyContent:"center"}}>
-      <div role="alert" style={{maxWidth:520,width:"100%",textAlign:"center",background:"rgba(255,92,105,0.07)",border:"1px solid rgba(255,92,105,0.35)",borderRadius:14,padding:"32px 28px"}}>
-        <div style={{fontSize:30,marginBottom:10}}>⚠</div>
-        <div style={{fontSize:19,fontWeight:700,color:"#fff",marginBottom:8}}>Gold services are unavailable here</div>
-        <div style={{fontSize:14,color:"#aab4cc",lineHeight:1.6}}>We're moving our gold services to another site. Buying and claiming gold on the Market Tracker is no longer available.</div>
-        <button onClick={function(){setTab("market")}} style={{marginTop:22,padding:"10px 22px",borderRadius:8,background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.12)",color:"#e9edf5",fontSize:13,fontWeight:600,cursor:"pointer"}}>Back to the market</button>
+      <div style={{maxWidth:520,width:"100%",textAlign:"center",background:"rgba(255,125,58,0.06)",border:"1px solid rgba(255,125,58,0.3)",borderRadius:14,padding:"32px 28px"}}>
+        <div style={{fontSize:30,marginBottom:10}}>💰</div>
+        <div style={{fontSize:19,fontWeight:700,color:"#fff",marginBottom:8}}>Gold has moved to CheapStandoff2Gold.com</div>
+        <div style={{fontSize:14,color:"#aab4cc",lineHeight:1.6}}>Buying and claiming gold now happens on our gold site, run by the same team as the Market Tracker.</div>
+        <a href={GOLD_SITE} target="_blank" rel="noopener" onClick={function(){ try{ SO2A.track("gold_out"); }catch(e){} }} style={{display:"inline-block",marginTop:22,padding:"11px 24px",borderRadius:8,background:"#ff7d3a",color:"#0a0d13",fontSize:14,fontWeight:700,textDecoration:"none"}}>Go to CheapStandoff2Gold.com</a>
+        <div><button onClick={function(){setTab("market")}} style={{marginTop:12,padding:"8px 18px",borderRadius:8,background:"transparent",border:"none",color:"#8a94ab",fontSize:13,fontWeight:600,cursor:"pointer"}}>Back to the market</button></div>
       </div>
     </div>
   );
@@ -4675,8 +4679,8 @@ function App() {
       </div>
 
       <div className="s2-tabs" style={{ display:"flex",gap:0,borderBottom:"1px solid rgba(255,255,255,0.07)" }}>
-        {[{id:"market",label:t("market",lang)},{id:"investments",label:t("bestInvestments",lang)},{id:"flips",label:"🔄 Flip Finder"},{id:"collection",label:"📊 Collection"},{id:"players",label:"🎮 Player Tracker"}].concat(siteConfig.giveawaysEnabled?[{id:"giveaways",label:t("giveaways",lang)}]:[]).concat([{id:"gold",label:"💰 Gold"},{id:"account",label:user?"👤 "+(user.displayName||"Account"):t("signUp",lang)}]).concat(showAdmin?[{id:"admin",label:"⚙ Admin"}]:[]).map(function(t){return(
-          <button key={t.id} onClick={function(){setTab(t.id)}} style={{ padding:"12px 24px",background:tab===t.id?"rgba(255,255,255,0.05)":"transparent",border:"none",borderBottom:tab===t.id?"2px solid #ff7d3a":"2px solid transparent",color:tab===t.id?"#fff":"#6b7590",fontSize:13,fontWeight:600,cursor:"pointer",letterSpacing:"0.03em" }}>{t.label}</button>
+        {[{id:"market",label:t("market",lang)},{id:"investments",label:t("bestInvestments",lang)},{id:"flips",label:"🔄 Flip Finder"},{id:"collection",label:"📊 Collection"},{id:"players",label:"🎮 Player Tracker"}].concat(siteConfig.giveawaysEnabled?[{id:"giveaways",label:t("giveaways",lang)}]:[]).concat([{id:"gold",label:"💰 Gold ↗"},{id:"account",label:user?"👤 "+(user.displayName||"Account"):t("signUp",lang)}]).concat(showAdmin?[{id:"admin",label:"⚙ Admin"}]:[]).map(function(t){return(
+          <button key={t.id} onClick={function(){ if(t.id==="gold"){ try{ SO2A.track("gold_out"); }catch(e){} window.open(GOLD_SITE,"_blank","noopener"); return; } setTab(t.id)}} style={{ padding:"12px 24px",background:tab===t.id?"rgba(255,255,255,0.05)":"transparent",border:"none",borderBottom:tab===t.id?"2px solid #ff7d3a":"2px solid transparent",color:tab===t.id?"#fff":"#6b7590",fontSize:13,fontWeight:600,cursor:"pointer",letterSpacing:"0.03em" }}>{t.label}</button>
         )})}
       </div>
 
