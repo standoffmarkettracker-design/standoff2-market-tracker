@@ -199,7 +199,7 @@ exports.handler = async function(event) {
     const uid = await verifyIdToken(tokenMatch[1], apiKey);
     const now = Date.now();
     const win = crypto.randomInt(0, 10000) < chanceBps;
-    const multiplier = 0.93 / (chanceBps / 10000);
+    const multiplier = 0.95 / (chanceBps / 10000);
     const payout = win ? Math.floor(bet * multiplier) : 0;
 
     // ETag compare-and-swap protects concurrent plays and wallet writes. A repeated
