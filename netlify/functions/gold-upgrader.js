@@ -163,6 +163,9 @@ exports.handler = async function(event) {
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" }, origin);
   if (!ALLOWED_ORIGINS.has(origin)) return json(403, { error: "Origin not allowed" }, origin);
 
+  if (process.env.GOLD_UPGRADER_ENABLED !== "true") {
+    return json(503, { error: "Gold Upgrader is not enabled yet." }, origin);
+  }
   const apiKey = process.env.FIREBASE_API_KEY || PUBLIC_FIREBASE_API_KEY;
   const dbSecret = process.env.FIREBASE_DB_SECRET;
   if (!apiKey || !dbSecret) {
