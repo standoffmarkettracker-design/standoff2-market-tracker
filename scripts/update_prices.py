@@ -15,11 +15,9 @@ ROOT     = Path(__file__).parent.parent
 SHOP_URL = "https://standoff-2.com/shop/"
 MKT_URL  = "https://standoff-2.com/en/market"
 
-GIVEAWAY_PINNED = {
-    "weekly":   'Sticker "Province"',
-    "biweekly": 'AKR "Scylla" StatTrack',
-    "monthly":  'S2 Mantis "Ink Wash"',
-}
+# Items whose prices should never be overwritten. Empty on purpose: giveaway prizes are
+# chosen by name in index.html, so their prices can update like everything else.
+GIVEAWAY_PINNED = {}
 
 def parse_num(val):
     if val is None:

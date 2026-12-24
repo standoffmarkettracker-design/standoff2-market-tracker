@@ -1595,24 +1595,29 @@ var GIVEAWAY_ITEMS = [
   {type:"monthly",label:"Monthly Giveaway",color:"#ffd24a",duration:30*24*60*60*1000}
 ];
 
-// Giveaway items are pinned by name so price updates never change what's being given away.
-// To change a giveaway item, update the name here — it no longer depends on live prices.
-var GIVEAWAY_PINNED = {
-  weekly: "Sticker \"Stay Tuned\" Shine",
-  biweekly: "AKR \"Twilight\" StatTrack",
-  monthly: "Gloves \"Pink Noise\""
-};
+// Each round's prize comes from its place in the pool below, so it changes on schedule
+// for everyone and price updates never affect it. The first item in each pool is the prize
+// for rounds ending on or before GIVEAWAY_ROTATION_START; each later round moves one along.
+// Reordering, adding or removing pool items changes which prize the current round shows.
+var GIVEAWAY_ROTATION_START = Date.UTC(2026, 11, 31);
 var GIVEAWAY_POOLS = {
   weekly: ["Sticker \"Stay Tuned\" Shine","Sticker \"Bear Ambush\" Swap","Sticker \"Spy\" Reflex","Chibi \"Tundra Camo\"","Desert Eagle \"Razorwire\""],
   biweekly: ["AKR \"Twilight\" StatTrack","Karambit \"Reis\"","Agent CT \"Hammer\"","Agent T \"Marco\"","Gloves \"Razorwire\""],
   monthly: ["Gloves \"Pink Noise\"","M9 Bayonet \"Lincoln\"","M4 \"Dire Wolf\" StatTrack","AKR12 \"Speedrun\" StatTrack","Agent T \"Adam\""]
 };
 
-function getGiveawayItem(gType, overrideName) {
-  var name = overrideName || GIVEAWAY_PINNED[gType];
+function getGiveawayName(gType, endTime) {
+  var pool = GIVEAWAY_POOLS[gType];
+  var dur = GIVEAWAY_ITEMS.find(function(g){ return g.type === gType; }).duration;
+  var round = Math.max(0, Math.round((endTime - GIVEAWAY_ROTATION_START) / dur));
+  return pool[round % pool.length];
+}
+
+function getGiveawayItem(gType, endTime) {
+  var name = getGiveawayName(gType, endTime);
   var item = ITEMS.find(function(i){ return i.name === name; });
   if (item) return item;
-  // Fallback only if the pinned item is ever removed from ITEMS
+  // Fallback only if the scheduled item is ever removed from ITEMS
   var pool = ITEMS.slice(0, 50);
   return pool[0];
 }
@@ -1630,7 +1635,6 @@ function GiveawaysTab({ user, tier }) {
   const [now, setNow] = useState(Date.now());
   const [entries, setEntries] = useState({});
   const [winners, setWinners] = useState({});
-  const [liveItems, setLiveItems] = useState({});
   const drawnRef = React.useRef({});
 
   React.useEffect(function() {
@@ -1646,10 +1650,6 @@ function GiveawaysTab({ user, tier }) {
       });
       db.ref("giveaways/" + g.type + "/lastWinner").on("value", function(snap) {
         setWinners(function(prev) { var n = Object.assign({}, prev); n[g.type] = snap.val(); return n; });
-      });
-      db.ref("giveaways/" + g.type + "/item").on("value", function(snap) {
-        var name = snap.val();
-        setLiveItems(function(prev) { var n = Object.assign({}, prev); n[g.type] = name || null; return n; });
       });
     });
   }, []);
@@ -1672,18 +1672,7 @@ function GiveawaysTab({ user, tier }) {
           var winner = names[Math.floor(Math.random() * names.length)];
           db.ref("giveaways/" + g.type + "/lastWinner").set(winner);
           db.ref("giveaways/" + g.type + "/entries").remove();
-          db.ref("giveaways/winnerHistory").push({type:g.type,winner:winner,item:getGiveawayItem(g.type,null).name,ts:Date.now()});
-          var currentItem = getGiveawayItem(g.type, null);
-          var basePrice = currentItem ? currentItem.price : 0;
-          if (basePrice > 0) {
-            var maxAllowed = basePrice * 1.20;
-            var pinned = GIVEAWAY_PINNED[g.type];
-            var curatedPool = GIVEAWAY_POOLS[g.type] || [];
-            var curIdx = curatedPool.indexOf(pinned);
-            var nextName = curatedPool[(curIdx + 1) % curatedPool.length] || pinned;
-            GIVEAWAY_PINNED[g.type] = nextName;
-            db.ref("giveaways/" + g.type + "/item").set(nextName);
-          }
+          db.ref("giveaways/winnerHistory").push({type:g.type,winner:winner,item:getGiveawayItem(g.type,endTime).name,ts:Date.now()});
         }
       }
     });
@@ -1730,8 +1719,8 @@ function GiveawaysTab({ user, tier }) {
 
       <div className="s2-giveaways" style={{ display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:16 }}>
         {GIVEAWAY_ITEMS.map(function(g) {
-          var item = getGiveawayItem(g.type, liveItems[g.type]);
           var endTime = getEndTime(g.type);
+          var item = getGiveawayItem(g.type, endTime);
           var remaining = endTime - now;
           var entryData = entries[g.type] || {};
           var entryCount = Object.keys(entryData).length;
