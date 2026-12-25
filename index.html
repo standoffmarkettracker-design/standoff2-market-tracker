@@ -1205,6 +1205,19 @@ function sendVerification(u) {
   });
 }
 
+// Fills in the name, email and join date on users/{uid} when any are missing, so accounts
+// whose sign-up was interrupted repair themselves the next time the player is signed in.
+function ensureProfile(u) {
+  var ref = db.ref("users/" + u.uid);
+  return ref.once("value").then(function(snap) {
+    var cur = snap.val() || {}, fix = {};
+    if (!cur.name && u.displayName) fix.name = u.displayName;
+    if (!cur.email && u.email) fix.email = u.email;
+    if (!cur.joined) fix.joined = Date.parse(u.metadata && u.metadata.creationTime) || Date.now();
+    return Promise.all(Object.keys(fix).map(function(k) { return ref.child(k).set(fix[k]); }));
+  }).catch(function(e) { console.warn("Profile save failed:", e && e.message); });
+}
+
 function verifyErrText(e) {
   var c = e && e.code;
   if (c === "auth/too-many-requests") return "Too many attempts — Firebase is temporarily blocking new emails for this address. Wait about 15 minutes, then tap Resend once.";
@@ -1423,20 +1436,23 @@ function AuthPanel({ user, onClose }) {
     if (password.length < 6) { setError("Password must be at least 6 characters"); return; }
     firebase.auth().createUserWithEmailAndPassword(email, password)
       .then(function(cred) {
+        // Save the profile BEFORE sending the email. If the email fails, the player
+        // still has a named account and can tap Resend.
         return cred.user.updateProfile({ displayName: displayName }).then(function() {
-          return sendVerification(cred.user);
+          // Never let a slow database hold up the email.
+          return Promise.race([ensureProfile(cred.user), new Promise(function(r) { setTimeout(r, 5000); })]);
         }).then(function() {
-          var uid = cred.user.uid;
-          return Promise.all([
-            db.ref("users/" + uid + "/name").set(displayName),
-            db.ref("users/" + uid + "/email").set(email),
-            db.ref("users/" + uid + "/joined").set(Date.now())
-          ]).catch(function(){});
+          return sendVerification(cred.user).then(function() { return null; }, function(e) { return e || {}; });
         });
       })
-      .then(function() {
+      .then(function(mailErr) {
         firebase.auth().signOut();
         setShowResend(true);
+        if (mailErr) {
+          setMode("login");
+          setError("Your account was created, but the verification email didn’t send. Wait a few minutes, then tap Resend verification email below.");
+          return;
+        }
         setCooldown(60);
         setSuccess("Account created! Open the verification email (check spam too), tap the link, then tap Complete Verification on the page that opens. After that, sign in. Don’t request extra links — each new one cancels the last.");
       })
@@ -4606,6 +4622,7 @@ function App() {
     var unsub = firebase.auth().onAuthStateChanged(function(u) {
       setUser(u);
       if (u) {
+        if (u.displayName) ensureProfile(u);
         evaluateUserAlerts(u);
         var __t = null, __until = null;
         function __applyTier() {
