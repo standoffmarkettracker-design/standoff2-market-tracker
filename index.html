@@ -1319,7 +1319,7 @@ function AuthLoggedIn({ user, onLogout }) {
               <div style={{ fontSize:12, color:"#ff5c69", marginBottom:8, padding:"6px 10px", background:"rgba(255,92,105,0.1)", borderRadius:6 }}>✗ Email not verified</div>
               <div style={{ fontSize:11, color:"#8e99b3", marginBottom:8, lineHeight:1.5 }}>Already clicked the link? Tap refresh below — no need to sign out. If you have several verification emails, only the newest one still works.</div>
               <div style={{ display:"flex", gap:8, justifyContent:"center", flexWrap:"wrap" }}>
-                <button onClick={function(){var u=firebase.auth().currentUser; if(!u){alert("Session expired — please sign in again.");return;} u.reload().then(function(){var f=firebase.auth().currentUser; if(f&&f.emailVerified){alert("Verified! Reloading the page.");location.reload();}else{alert("Still showing unverified. Open the NEWEST verification email and click its link, then tap refresh again.");}}).catch(function(e){alert(verifyErrText(e))})}} style={{ padding:"6px 14px", borderRadius:6, background:"rgba(61,220,132,0.15)", border:"1px solid rgba(61,220,132,0.35)", color:"#3ddc84", fontSize:11, fontWeight:600, cursor:"pointer" }}>I’ve verified — refresh</button>
+                <button onClick={function(){var u=firebase.auth().currentUser; if(!u){alert("Session expired — please sign in again.");return;} u.reload().then(function(){var f=firebase.auth().currentUser; if(f&&f.emailVerified){alert("Verified! Reloading the page.");location.reload();}else{alert("Still showing unverified. Open the NEWEST verification email, tap its link, tap Complete Verification on the page that opens, then tap refresh again.");}}).catch(function(e){alert(verifyErrText(e))})}} style={{ padding:"6px 14px", borderRadius:6, background:"rgba(61,220,132,0.15)", border:"1px solid rgba(61,220,132,0.35)", color:"#3ddc84", fontSize:11, fontWeight:600, cursor:"pointer" }}>I’ve verified — refresh</button>
                 <button onClick={function(){var u=firebase.auth().currentUser; if(!u){alert("Session expired — please sign in again.");return;} sendVerification(u).then(function(){alert("New link sent. Open the NEWEST email in your inbox or spam folder — any older verification links have now stopped working.")}).catch(function(e){alert(verifyErrText(e))})}} style={{ padding:"6px 14px", borderRadius:6, background:"rgba(255,125,58,0.15)", border:"1px solid rgba(255,125,58,0.3)", color:"#ff7d3a", fontSize:11, fontWeight:600, cursor:"pointer" }}>Send a new link</button>
               </div>
             </div>
@@ -1438,7 +1438,7 @@ function AuthPanel({ user, onClose }) {
         firebase.auth().signOut();
         setShowResend(true);
         setCooldown(60);
-        setSuccess("Account created! Open the verification email (check spam too), click the link, then sign in. Don’t request extra links — each new one cancels the last.");
+        setSuccess("Account created! Open the verification email (check spam too), tap the link, then tap Complete Verification on the page that opens. After that, sign in. Don’t request extra links — each new one cancels the last.");
       })
       .catch(function(e) { setError(e.message); });
   }
@@ -1458,7 +1458,7 @@ function AuthPanel({ user, onClose }) {
             // was killing the link the user had already been sent.
             setShowResend(true);
             firebase.auth().signOut();
-            setError("This email isn’t verified yet. Open the newest verification email (check spam), click its link, then sign in again.");
+            setError("This email isn’t verified yet. Open the newest verification email (check spam), tap its link, then tap Complete Verification on the page that opens. After that, sign in again.");
             return;
           }
           setShowResend(false);
