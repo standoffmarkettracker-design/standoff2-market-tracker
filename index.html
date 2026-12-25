@@ -1192,17 +1192,12 @@ function SupportModal({ onClose, currentTier, setTier, user, onSignUp }) {
 // Firebase invalidates the previous verification link every time a new one is
 // issued, so send at most one link per explicit user action and always point
 // people at the NEWEST email.
+// Send the plain link, with no return URL: standoff2markettracker.com is not on Firebase's
+// authorized domains list, so a send with a return URL is refused, and that refused try makes
+// Firebase block the next send (auth/too-many-requests). Do not add a retry here for the same
+// reason. Once the domain is authorized, a return URL can be passed again.
 function sendVerification(u) {
-  var acs = { url: "https://standoff2markettracker.com/", handleCodeInApp: false };
-  return u.sendEmailVerification(acs).catch(function(e) {
-    var c = e && e.code;
-    // The continue URL needs its domain whitelisted in Firebase Auth settings.
-    // If it is not, fall back to a plain link rather than failing to send.
-    if (c === "auth/unauthorized-continue-uri" || c === "auth/invalid-continue-uri") {
-      return u.sendEmailVerification();
-    }
-    throw e;
-  });
+  return u.sendEmailVerification();
 }
 
 // Fills in the name, email and join date on users/{uid} when any are missing, so accounts
