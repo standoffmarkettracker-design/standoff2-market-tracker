@@ -5,13 +5,11 @@ Swing-item alert bot.
 Finds items whose price keeps dipping to a similar low and bouncing back to a
 similar high (like the Arcane Fragment), then on every price update:
 
-  * alerts when a watched item ENTERS its buy zone or sell zone,
-  * ranks buy-zone items by urgency (how far the price has fallen away from
-    its own recent trend, how deep it is under the buy line, the upside to the
-    sell line and how reliable the item's swings have been),
+  * alerts when a watched item drops to its usual low, or climbs into its sell zone,
+  * ranks buy-zone items by how close they are to their usual low (the swing
+    dashboard uses the same levels and order),
   * announces items that newly fit the pattern, and items that stop fitting,
   * once a day posts the full ranked buy list, plus your holdings' profit/loss,
-  * lowers buy urgency when the whole market fell more than 2% in the last week,
   * grades every buy-zone entry (did it reach the sell line within 60 days?)
     and posts a report card every Monday,
   * watches holdings.json: alerts when something you own hits its sell target
@@ -21,7 +19,7 @@ Reads:   items.json, price_history_real_1.json, price_history_real_2.json,
          holdings.json (what you own: target and stop-loss alerts)
 Writes:  swing_state.json  (what the bot already alerted on, so it never repeats)
          swing_log.json    (every buy-zone entry and how it turned out, for the weekly report card)
-         swing_data.json   (watchlist + zones + urgency, for the site)
+         swing_data.json   (watchlist + zones, for the site)
 Posts:   SWING_WEBHOOK if set, else DISCORD_WEBHOOK. Without either it prints only.
 
 Flags:   --dry-run        print the Discord messages instead of posting
@@ -49,10 +47,6 @@ MIN_LOW_GOLD, MIN_FLIPS, MIN_AVG_NET = 5.0, 2, 0.15
 KEEP_SWINGS, KEEP_RATIO, KEEP_CV, KEEP_SPREAD, KEEP_AVG_NET = 4, 1.40, 0.32, 25.0, 0.08
 
 REALERT_HOURS = 72          # same item + same zone is not re-alerted within this
-ALERT_MIN_URGENCY = 50      # buy-zone entries under this score only show in the daily ranking
-MARKET_FALL, MARKET_PENALTY = -0.02, 10   # whole market down >2% in 7 days -> buy urgency -10
-#   (replay Apr-Sep 2026: alerted buys averaged +4.4% after fee without this, +6.3% with it)
-
 # report card: every buy-zone entry is logged and graded
 GRADE_DAYS = 60             # an alert that hasn't reached its sell line in 60 days is graded at that day's price
 REPORT_WEEKDAY = 0          # Monday (UTC): weekly report card, posted with the daily ranking
@@ -60,11 +54,15 @@ REPORT_WEEKDAY = 0          # Monday (UTC): weekly report card, posted with the 
 # holdings.json: what you own. Defaults when an entry gives no target/stop of its own
 HOLD_MIN_GAIN = 0.10        # default target is at least +10% after the fee
 HOLD_STOP = 0.75            # default stop: under 75% of the usual low (or 75% of what you paid, for non-swing items)
+STRONG_EXIT = 1.05          # stays "at its usual low" until the price is 5% above that low
 EXIT_PAD = 1.08             # leave the buy zone only above buy line x1.08 (sell zone: below sell line /1.08)
 DIGEST_HOUR_UTC = 12        # the first run at/after this hour posts the daily ranking
 FLOOR_BREAK = 0.75          # price under 75% of the typical low = pattern may be breaking
 
-TIERS = [(70, "\U0001F534 BUY NOW"), (50, "\U0001F7E0 Strong"), (30, "\U0001F7E1 Watch"), (0, "⚪ Low")]
+# What past signals really made: replay of Sep 2025 to Aug 2026, each day using only prices known by then,
+# bought at the next day's price, sold at the sell line or after 120 days, 20% fee taken off (run Dec 31 2026).
+REPLAY_NOTE = ("_How past signals did (Sep 2025 to Aug 2026, after the 20% fee): bought at the usual low, average +2.5% and 53% made a profit. "
+               "Bought in the rest of the buy zone, average -1.1%. Random items, average -4.0%. From Feb on, all three lost gold on average._")
 
 
 # ------------------------------------------------------------------ helpers ---
@@ -89,10 +87,6 @@ def gold(v):
     if v >= 100:
         return f"{v:,.0f} G"
     return f"{v:,.2f}".rstrip("0").rstrip(".") + " G"
-
-
-def clamp(x, a=0.0, b=1.0):
-    return max(a, min(b, x))
 
 
 def series_for(hist, name, start, end):
@@ -235,43 +229,21 @@ def market_change(hist, today, lag):
     return math.exp(st.median(ch)) - 1 if len(ch) > 200 else None
 
 
-def urgency(a, now, today, market_7d=None):
-    """0-100 buy urgency for an item in (or at) its buy zone, plus the reasons."""
+def buy_facts(a, now, today):
+    """Plain facts about an item in its buy zone, for the messages."""
     s = a["series"]
     recent = [p for d, p in s if 0 < (today - d).days <= 30]
     trend = st.median(recent) if len(recent) >= 5 else st.median([p for _, p in s[-30:]])
-    mid = math.sqrt(a["typical_low"] * a["typical_high"])
-    typical_dip = max(0.05, 1 - a["typical_low"] / mid)          # how far a normal dip goes below the middle
-    below_trend = 1 - now / trend if trend else 0.0             # how far under its own 30-day trend
-    depth = 1 - now / a["buy_below"]                            # how far under the buy line
-    upside = (a["sell_above"] * (1 - FEE)) / now - 1            # net % if it gets back to the sell line
-    p5 = price_on_or_before(s, today - dt.timedelta(days=5))
-    drop5 = 1 - now / p5 if p5 else 0.0                         # how fast it just fell
-
-    score = 0.0
-    score += 35 * clamp(below_trend / (typical_dip * 1.5))
-    score += 20 * clamp(depth / 0.15)
-    score += 20 * clamp(upside / 0.60)
-    score += 10 * clamp(a["flips"] / 6) + 5 * clamp((a["avg_net"] or 0) / 0.40)
-    score += 10 * clamp(drop5 / 0.25)
-    warn = None
-    if now < a["typical_low"] * FLOOR_BREAK:
-        score -= 25
-        warn = f"under its usual floor ({gold(a['typical_low'])}), the pattern may be breaking"
-    market_note = None
-    if market_7d is not None and market_7d < MARKET_FALL:
-        score -= MARKET_PENALTY
-        market_note = f"whole market {market_7d * 100:+.1f}% this week, so -{MARKET_PENALTY} urgency"
-    score = round(clamp(score, 0, 100))
     return {
-        "score": score, "tier": next(t for cut, t in TIERS if score >= cut),
-        "trend_30d": trend, "below_trend_pct": round(below_trend * 100, 1),
-        "under_buy_pct": round(depth * 100, 1), "upside_net_pct": round(upside * 100, 1),
-        "drop_5d_pct": round(drop5 * 100, 1), "warning": warn, "market_note": market_note,
+        "below_trend_pct": round((1 - now / trend) * 100, 1) if trend else 0.0,
+        "upside_net_pct": round((a["sell_above"] * (1 - FEE) / now - 1) * 100, 1),
+        "broken": now < a["typical_low"] * FLOOR_BREAK,
     }
 
 
 def zone_of(a, now):
+    if now <= a["typical_low"]:
+        return "strong"
     if now <= a["buy_below"]:
         return "buy"
     if now >= a["sell_above"]:
@@ -307,16 +279,14 @@ def post(lines, webhook, dry):
 
 
 def buy_line(r):
-    u = r["urgency"]
-    ln = (f"{u['tier']} **{r['item']}** · {gold(r['price_now'])} (buy below {gold(r['buy_below'])}, sell above {gold(r['sell_above'])})"
-          f"\n  urgency **{u['score']}** · {trend_words(u['below_trend_pct'])} · {u['upside_net_pct']:+.0f}% to the sell line after fee"
-          f" · {r['flips']} past flips, avg {r['avg_net_pct']:+.0f}%")
-    if u["warning"]:
-        ln += f"\n  ⚠️ {u['warning']}"
-    elif u["upside_net_pct"] < 5:
+    b = r["buy"]
+    where = "At its usual low" if r["zone"] == "strong" else "Near its usual low"
+    ln = (f"\U0001F7E2 **{r['item']}** · {where} · {gold(r['price_now'])} (usual low {gold(r['typical_low'])}, sell above {gold(r['sell_above'])})"
+          f"\n  {trend_words(b['below_trend_pct'])} · {b['upside_net_pct']:+.0f}% after fee if it gets back to the sell line")
+    if b["broken"]:
+        ln += "\n  ⚠️ far under its usual low, so the pattern may be broken. Items this low rarely got back to the sell line"
+    elif b["upside_net_pct"] < 5:
         ln += "\n  ⚠️ little left after the 20% fee at this price"
-    if u.get("market_note"):
-        ln += f"\n  \U0001F4C9 {u['market_note']}"
     return ln
 
 
@@ -364,8 +334,7 @@ def grade_log(log, items, hist, today, asof, stamp):
     return closed
 
 
-def tier_of(score):
-    return "70+" if score >= 70 else "50-69" if score >= 50 else "30-49" if score >= 30 else "under 30"
+LEVELS = [("strong", "usual low"), ("buy", "buy zone")]
 
 
 def report_lines(log, stamp):
@@ -382,16 +351,13 @@ def report_lines(log, stamp):
         lines.append("No buy alerts finished this week.")
     done = [e for e in log if e["status"] != "open"]
     if done:
-        lines.append("**All graded buy-zone entries so far, by urgency:**")
-        for t in ["70+", "50-69", "30-49", "under 30"]:
-            g = [e for e in done if tier_of(e["urgency"]) == t]
+        lines.append("**All graded buy-zone entries so far:**")
+        for key, label in LEVELS:
+            g = [e for e in done if e["level"] == key]
             if g:
                 hit = sum(e["status"] == "hit" for e in g) / len(g)
-                lines.append(f"`{t:>8}` {len(g):3} graded · {hit * 100:3.0f}% hit the sell line · avg **{st.mean(e['result'] for e in g) * 100:+.1f}%** after fee"
-                             + ("  (alerted)" if t in ("70+", "50-69") else "  (ranking only)"))
-        mid = [e for e in done if tier_of(e["urgency"]) == "50-69"]
-        if len(mid) >= 15 and st.mean(e["result"] for e in mid) < 0:
-            lines.append("_Urgency 50-69 is losing money so far: alerting only 70+ would cut the noise._")
+                lines.append(f"`{label:>9}` {len(g):3} graded · {hit * 100:3.0f}% hit the sell line · avg **{st.mean(e['result'] for e in g) * 100:+.1f}%** after fee"
+                             + ("  (alerted)" if key == "strong" else "  (ranking only)"))
     still = sum(e["status"] == "open" for e in log if e["posted"])
     lines.append(f"Open alerts still being tracked: {still}")
     return lines
@@ -495,7 +461,9 @@ def main():
         # hysteresis: an item only leaves a zone once it is clearly out of it,
         # so a price wobbling around the line doesn't re-alert every day
         before = zones.get(name)
-        if before == "buy" and z == "mid" and now <= a["buy_below"] * EXIT_PAD:
+        if before == "strong" and z == "buy" and now <= a["typical_low"] * STRONG_EXIT:
+            z = "strong"
+        elif before in ("strong", "buy") and z == "mid" and now <= a["buy_below"] * EXIT_PAD:
             z = "buy"
         elif before == "sell" and z == "mid" and now >= a["sell_above"] / EXIT_PAD:
             z = "sell"
@@ -508,7 +476,7 @@ def main():
             "median_hold_days": a["median_hold_days"], "days_between_lows": a["days_between_lows"],
             "type": items.get(name, {}).get("type", ""), "spread_pct": a["spread"],
         }
-        r["urgency"] = urgency(a, now, today, market_7d) if z == "buy" or now <= a["buy_below"] * 1.05 else None
+        r["buy"] = buy_facts(a, now, today) if z in ("strong", "buy") else None
         rows.append(r)
 
     # 3. zone changes worth an alert
@@ -519,24 +487,27 @@ def main():
     entered_buy, entered_sell = [], []
     for r in rows:
         before = zones.get(r["item"])
-        if r["zone"] != before and r["zone"] in ("buy", "sell") and not first_run and not recently(r["item"], r["zone"]):
-            (entered_buy if r["zone"] == "buy" else entered_sell).append(r)
+        climbed_out = before == "strong" and r["zone"] == "buy"      # rising off the low isn't a new buy
+        if (r["zone"] != before and r["zone"] in ("strong", "buy", "sell") and not climbed_out
+                and not first_run and not recently(r["item"], r["zone"])):
+            (entered_sell if r["zone"] == "sell" else entered_buy).append(r)
             last_alert[f"{r['item']}|{r['zone']}"] = stamp.isoformat()
         zones[r["item"]] = r["zone"]
     for gone in dropped:
         zones.pop(gone, None)
-    entered_buy.sort(key=lambda r: -r["urgency"]["score"])
+    def rank(r):      # closest to (or furthest under) the usual low first, possibly broken patterns last
+        return (r["buy"]["broken"], r["price_now"] / r["typical_low"])
+    entered_buy.sort(key=rank)
     entered_sell.sort(key=lambda r: -(r["price_now"] / r["sell_above"]))
 
-    in_buy = sorted([r for r in rows if r["zone"] == "buy"], key=lambda r: -r["urgency"]["score"])
+    in_buy = sorted([r for r in rows if r["zone"] in ("strong", "buy")], key=rank)
     in_sell = sorted([r for r in rows if r["zone"] == "sell"], key=lambda r: -(r["price_now"] / r["sell_above"]))
 
     # 3b. report card log: grade old entries, then log every new buy-zone entry (alerted or not)
     grade_log(log, items, hist, today, args.asof, stamp)
     for r in entered_buy:
-        u = r["urgency"]["score"]
         log.append({"item": r["item"], "at": stamp.isoformat(), "price": r["price_now"], "buy": r["buy_below"],
-                    "sell": r["sell_above"], "urgency": u, "posted": u >= ALERT_MIN_URGENCY,
+                    "sell": r["sell_above"], "level": r["zone"], "posted": r["zone"] == "strong",
                     "market_7d": round(market_7d, 4) if market_7d is not None else None, "status": "open"})
 
     # 3c. holdings
@@ -547,13 +518,13 @@ def main():
     lines = []
     if first_run:
         lines.append(f"## \U0001F4E1 Swing bot is live: watching {len(watch)} items")
-        lines.append("I'll post when one of them drops into its buy zone or climbs into its sell zone, and once a day with the full buy ranking.")
+        lines.append("I'll post when one of them drops to its usual low or climbs into its sell zone, and once a day with the full list.")
     if hold_alerts:
         lines.append("## \U0001F4BC Your holdings")
         lines += hold_alerts
-    loud = [r for r in entered_buy if r["urgency"]["score"] >= ALERT_MIN_URGENCY]
+    loud = [r for r in entered_buy if r["zone"] == "strong"]
     if loud:
-        lines.append(f"## \U0001F7E2 Entered the buy zone ({len(loud)})")
+        lines.append(f"## \U0001F7E2 Dropped to their usual low ({len(loud)})")
         lines += [buy_line(r) for r in loud]
     if entered_sell:
         lines.append(f"## \U0001F4B0 Entered the sell zone ({len(entered_sell)})")
@@ -562,30 +533,30 @@ def main():
         lines.append(f"## \U0001F195 New swing items ({len(added)})")
         for n in added:
             a = analysed[n]
-            lines.append(f"**{n}** · swings {gold(a['typical_low'])} ↔ {gold(a['typical_high'])}, {a['swings']} times in 18 months,"
-                         f" {a['flips']} test flips averaging {(a['avg_net'] or 0) * 100:+.0f}% after fee")
+            lines.append(f"**{n}** · swings {gold(a['typical_low'])} ↔ {gold(a['typical_high'])}, {a['swings']} times in 18 months")
     if dropped and not first_run:
         lines.append(f"## \U0001F6AB No longer swinging ({len(dropped)})")
         lines.append(", ".join(f"**{n}**" for n in dropped))
 
     digest_due = (state.get("last_digest") != today.isoformat()) and (args.asof or now_utc.hour >= DIGEST_HOUR_UTC)
     if digest_due or first_run:
-        lines.append(f"## \U0001F4CB Daily ranking · {today.isoformat()}")
+        lines.append(f"## \U0001F4CB Daily list · {today.isoformat()}")
         if market_7d is not None:
-            lines.append(f"Whole market this week: **{market_7d * 100:+.1f}%**"
-                         + (f" (falling, so buy urgency is {MARKET_PENALTY} points lower)" if market_7d < MARKET_FALL else ""))
+            lines.append(f"Whole market this week: **{market_7d * 100:+.1f}%**")
         if in_buy:
-            lines.append(f"**In the buy zone now ({len(in_buy)}), most urgent first:**")
-            top = [r for r in in_buy if r["urgency"]["score"] >= ALERT_MIN_URGENCY][:15]
+            top = [r for r in in_buy if r["zone"] == "strong"][:15]
             rest = [r for r in in_buy if r not in top]
-            lines += [buy_line(r) for r in top]
+            if top:
+                lines.append(f"**At their usual low now ({sum(r['zone'] == 'strong' for r in in_buy)}):**")
+                lines += [buy_line(r) for r in top]
             if rest:
-                lines.append(f"Lower urgency ({len(rest)}): " + ", ".join(f"{r['item']} {gold(r['price_now'])} ({r['urgency']['score']})" for r in rest[:25]))
+                lines.append(f"**Also in the buy zone ({len(rest)}):** " + ", ".join(f"{r['item']} {gold(r['price_now'])}" for r in rest[:25]))
         if in_sell:
             lines.append(f"**In the sell zone now ({len(in_sell)}):** " + ", ".join(f"{r['item']} {gold(r['price_now'])}" for r in in_sell[:20]))
         if hold_table:
             lines.append("**Your holdings:**")
             lines += hold_table
+        lines.append(REPLAY_NOTE)
         state["last_digest"] = today.isoformat()
         if today.weekday() == REPORT_WEEKDAY and state.get("last_report") != today.isoformat() and not first_run:
             lines += report_lines(log, stamp)
