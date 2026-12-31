@@ -152,7 +152,13 @@ def backtest(s, buy, sell):
     return trades
 
 
-def analyse(name, hist, today, spread):
+def days_tracked(hist, today, n=90):
+    """How many of the last n days the tracker recorded any prices at all (it can miss days)."""
+    start = today - dt.timedelta(days=n - 1)
+    return len({k for h in hist.values() for k in h if start.isoformat() <= k <= today.isoformat()}) or n
+
+
+def analyse(name, hist, today, spread, tracked=90):
     s = series_for(hist, name, today - dt.timedelta(days=WINDOW_DAYS), today)
     if len(s) < 350:
         return None
@@ -171,7 +177,7 @@ def analyse(name, hist, today, spread):
     L = [p for p in piv if p[0] == "L"]
     gaps = [(b[1] - a[1]).days for a, b in zip(L, L[1:])]
     last90 = [x for x in s if (today - x[0]).days < 90]
-    cover = len(last90) / 90
+    cover = min(1.0, len(last90) / tracked)      # against days the tracker ran, so an outage doesn't drop every item
     changes = sum(1 for a, b in zip(last90, last90[1:]) if a[1] != b[1]) / max(1, len(last90) - 1)
     buy, sell = lo * BUY_PAD, hi * SELL_PAD
     trades = backtest(s, buy, sell)
@@ -448,19 +454,20 @@ def main():
     hist.update(load("price_history_real_2.json", {}) or {})
     items = {i["name"]: i for i in (load("items.json", []) or [])}
     state = load(args.state_file, None) or {}
-    first_run = not state
+    first_run = not state.get("watch")     # also after an empty watchlist, so a restart posts one summary, not one line per item
     prev_watch = set(state.get("watch", []))
     zones = state.get("zones", {})
     last_alert = state.get("last_alert", {})
     log = load(args.log_file, None) or []
     holdings = (load(args.holdings_file, None) or {}).get("holdings", [])
     market_7d = market_change(hist, today, 7)
+    tracked = days_tracked(hist, today)
 
     # 1. who fits the pattern now
     watch, analysed = [], {}
     for name in hist:
         it = items.get(name, {})
-        a = analyse(name, hist, today, it.get("spread"))
+        a = analyse(name, hist, today, it.get("spread"), tracked)
         if a is None:
             continue
         if qualifies(a) or (name in prev_watch and qualifies(a, keep=True)):
@@ -469,7 +476,7 @@ def main():
     dropped = sorted(prev_watch - set(watch))
     held_names = {h.get("item") for h in holdings}
     for name in held_names - set(analysed):      # holdings that aren't on the watchlist still get levels if they swing at all
-        a = analyse(name, hist, today, items.get(name, {}).get("spread")) if name in hist else None
+        a = analyse(name, hist, today, items.get(name, {}).get("spread"), tracked) if name in hist else None
         if a and a["flips"] >= 1:
             analysed[name] = a
 
