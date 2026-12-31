@@ -1,1 +1,46 @@
-[]
+[
+ {
+  "item": "Charm \"Compass\"",
+  "at": "2026-12-31T23:16:06.502782+00:00",
+  "price": 16.99,
+  "buy": 21.34,
+  "sell": 29.25,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.1125,
+  "status": "open"
+ },
+ {
+  "item": "Sticker \"Reforged\" Silver",
+  "at": "2026-12-31T23:16:06.502782+00:00",
+  "price": 8.0,
+  "buy": 9.62,
+  "sell": 12.57,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.1125,
+  "status": "open"
+ },
+ {
+  "item": "Sticker \"Headshot Zone\"",
+  "at": "2026-12-31T23:16:06.502782+00:00",
+  "price": 15.99,
+  "buy": 17.89,
+  "sell": 25.2,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.1125,
+  "status": "open"
+ },
+ {
+  "item": "Charm \"4 Years\" Silver",
+  "at": "2026-12-31T23:16:06.502782+00:00",
+  "price": 25.34,
+  "buy": 26.17,
+  "sell": 33.3,
+  "level": "buy",
+  "posted": false,
+  "market_7d": 0.1125,
+  "status": "open"
+ }
+]

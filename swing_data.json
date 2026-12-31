@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-31T19:26:55.006178+00:00",
+ "generated": "2026-12-31T23:16:06.502782+00:00",
  "fee": 0.2,
- "market_7d": 0.10919150145997669,
+ "market_7d": 0.11245454648765474,
  "items": [
   {
    "item": "AKR12 \"Mimicry\"",
-   "price_now": 18.0,
+   "price_now": 18.3,
    "zone": "mid",
    "buy_below": 15.56,
    "sell_above": 20.01,
@@ -18,25 +18,25 @@
    "median_hold_days": 39,
    "days_between_lows": 46,
    "type": "Weapon Skin",
-   "spread_pct": 6.28,
+   "spread_pct": 7.05,
    "buy": null
   },
   {
    "item": "Akimbo Uzi \"Toco\"",
-   "price_now": 45.0,
-   "zone": "mid",
+   "price_now": 48.65,
+   "zone": "sell",
    "buy_below": 38.5,
    "sell_above": 48.6,
    "typical_low": 35.0,
    "typical_high": 54.0,
    "swing_x": 1.55,
    "swings_18mo": 5,
-   "flips": 6,
-   "avg_net_pct": 16.8,
-   "median_hold_days": 33.5,
+   "flips": 7,
+   "avg_net_pct": 15.1,
+   "median_hold_days": 43,
    "days_between_lows": 97,
    "type": "Weapon Skin",
-   "spread_pct": 11.13,
+   "spread_pct": 16.55,
    "buy": null
   },
   {
@@ -62,8 +62,26 @@
    }
   },
   {
+   "item": "Charm \"Cookie\"",
+   "price_now": 5.99,
+   "zone": "mid",
+   "buy_below": 5.5,
+   "sell_above": 7.71,
+   "typical_low": 5.0,
+   "typical_high": 8.57,
+   "swing_x": 1.54,
+   "swings_18mo": 7,
+   "flips": 4,
+   "avg_net_pct": 29.1,
+   "median_hold_days": 88.0,
+   "days_between_lows": 65.0,
+   "type": "Charm",
+   "spread_pct": 19.03,
+   "buy": null
+  },
+  {
    "item": "Charm \"Coyote\"",
-   "price_now": 11.5,
+   "price_now": 11.84,
    "zone": "mid",
    "buy_below": 10.75,
    "sell_above": 15.55,
@@ -76,12 +94,12 @@
    "median_hold_days": 34,
    "days_between_lows": 69,
    "type": "Charm",
-   "spread_pct": 17.48,
+   "spread_pct": 15.54,
    "buy": null
   },
   {
    "item": "Charm \"Daruma\"",
-   "price_now": 24.92,
+   "price_now": 24.94,
    "zone": "mid",
    "buy_below": 24.2,
    "sell_above": 30.92,
@@ -94,12 +112,12 @@
    "median_hold_days": 24,
    "days_between_lows": 81,
    "type": "Charm",
-   "spread_pct": 19.66,
+   "spread_pct": 20.21,
    "buy": null
   },
   {
    "item": "Charm \"Gene-X\"",
-   "price_now": 42.95,
+   "price_now": 42.9,
    "zone": "sell",
    "buy_below": 28.62,
    "sell_above": 37.71,
@@ -112,12 +130,12 @@
    "median_hold_days": 34.0,
    "days_between_lows": 84,
    "type": "Charm",
-   "spread_pct": 18.51,
+   "spread_pct": 1.21,
    "buy": null
   },
   {
    "item": "Charm \"Noodle Friend\"",
-   "price_now": 9.98,
+   "price_now": 10.0,
    "zone": "mid",
    "buy_below": 8.8,
    "sell_above": 11.28,
@@ -130,12 +148,30 @@
    "median_hold_days": 38.0,
    "days_between_lows": 67.5,
    "type": "Charm",
-   "spread_pct": 19.94,
+   "spread_pct": 20.1,
+   "buy": null
+  },
+  {
+   "item": "Charm \"Prey\" Silver",
+   "price_now": 7.5,
+   "zone": "mid",
+   "buy_below": 5.92,
+   "sell_above": 8.97,
+   "typical_low": 5.38,
+   "typical_high": 9.97,
+   "swing_x": 1.62,
+   "swings_18mo": 7,
+   "flips": 4,
+   "avg_net_pct": 38.0,
+   "median_hold_days": 63.0,
+   "days_between_lows": 68.5,
+   "type": "Charm",
+   "spread_pct": 13.47,
    "buy": null
   },
   {
    "item": "Charm \"Purrfect Luck\"",
-   "price_now": 20.0,
+   "price_now": 20.44,
    "zone": "sell",
    "buy_below": 11.55,
    "sell_above": 15.05,
@@ -148,12 +184,12 @@
    "median_hold_days": 19,
    "days_between_lows": 58.5,
    "type": "Charm",
-   "spread_pct": 18.05,
+   "spread_pct": 20.11,
    "buy": null
   },
   {
    "item": "Charm \"Vampire Bat\"",
-   "price_now": 2249.0,
+   "price_now": 2248.99,
    "zone": "mid",
    "buy_below": 1815.0,
    "sell_above": 2696.4,
@@ -170,8 +206,26 @@
    "buy": null
   },
   {
+   "item": "Charm \"Wrench\"",
+   "price_now": 6.0,
+   "zone": "mid",
+   "buy_below": 5.72,
+   "sell_above": 7.7,
+   "typical_low": 5.2,
+   "typical_high": 8.55,
+   "swing_x": 1.55,
+   "swings_18mo": 5,
+   "flips": 3,
+   "avg_net_pct": 21.4,
+   "median_hold_days": 160,
+   "days_between_lows": 86.0,
+   "type": "Charm",
+   "spread_pct": 6.83,
+   "buy": null
+  },
+  {
    "item": "Chibi \"Crunch\"",
-   "price_now": 73.9,
+   "price_now": 74.0,
    "zone": "buy",
    "buy_below": 77.0,
    "sell_above": 105.3,
@@ -184,16 +238,16 @@
    "median_hold_days": 28,
    "days_between_lows": 61.0,
    "type": "Weapon Skin",
-   "spread_pct": 19.61,
+   "spread_pct": 18.85,
    "buy": {
-    "below_trend_pct": -1.8,
-    "upside_net_pct": 14.0,
+    "below_trend_pct": -1.9,
+    "upside_net_pct": 13.8,
     "broken": false
    }
   },
   {
    "item": "Chibi \"Dummy\"",
-   "price_now": 20.0,
+   "price_now": 20.95,
    "zone": "mid",
    "buy_below": 17.6,
    "sell_above": 25.19,
@@ -206,12 +260,12 @@
    "median_hold_days": 79,
    "days_between_lows": 123.5,
    "type": "Weapon Skin",
-   "spread_pct": 18.2,
+   "spread_pct": 20.57,
    "buy": null
   },
   {
    "item": "F/S \"Vines\"",
-   "price_now": 38.99,
+   "price_now": 39.35,
    "zone": "sell",
    "buy_below": 24.09,
    "sell_above": 31.5,
@@ -224,12 +278,12 @@
    "median_hold_days": 156.0,
    "days_between_lows": 91.5,
    "type": "Weapon Skin",
-   "spread_pct": 12.8,
+   "spread_pct": 17.41,
    "buy": null
   },
   {
    "item": "FAMAS \"Hull\"",
-   "price_now": 19.45,
+   "price_now": 19.41,
    "zone": "sell",
    "buy_below": 8.77,
    "sell_above": 12.2,
@@ -242,12 +296,12 @@
    "median_hold_days": 28,
    "days_between_lows": 67,
    "type": "Weapon Skin",
-   "spread_pct": 17.38,
+   "spread_pct": 12.36,
    "buy": null
   },
   {
    "item": "FAMAS \"Hull\" StatTrack",
-   "price_now": 55.0,
+   "price_now": 60.8,
    "zone": "sell",
    "buy_below": 40.37,
    "sell_above": 53.88,
@@ -260,12 +314,12 @@
    "median_hold_days": 31.5,
    "days_between_lows": 50,
    "type": "Weapon Skin",
-   "spread_pct": 7.27,
+   "spread_pct": 9.54,
    "buy": null
   },
   {
    "item": "FAMAS \"Oxide\" StatTrack",
-   "price_now": 12.1,
+   "price_now": 10.5,
    "zone": "mid",
    "buy_below": 9.9,
    "sell_above": 13.05,
@@ -278,12 +332,12 @@
    "median_hold_days": 23,
    "days_between_lows": 96.0,
    "type": "Weapon Skin",
-   "spread_pct": 17.44,
+   "spread_pct": 4.38,
    "buy": null
   },
   {
    "item": "Graffiti \"Bite\" Packed",
-   "price_now": 18.0,
+   "price_now": 19.85,
    "zone": "sell",
    "buy_below": 11.65,
    "sell_above": 15.29,
@@ -296,12 +350,12 @@
    "median_hold_days": 20.5,
    "days_between_lows": 76,
    "type": "Graffiti Pack",
-   "spread_pct": 16.94,
+   "spread_pct": 24.33,
    "buy": null
   },
   {
    "item": "Graffiti \"Mad Bullet\" Packed",
-   "price_now": 9.49,
+   "price_now": 9.5,
    "zone": "mid",
    "buy_below": 8.8,
    "sell_above": 13.9,
@@ -314,12 +368,12 @@
    "median_hold_days": 83.5,
    "days_between_lows": 54.5,
    "type": "Graffiti Pack",
-   "spread_pct": 17.81,
+   "spread_pct": 17.89,
    "buy": null
   },
   {
    "item": "M4 \"Lizard\"",
-   "price_now": 25.88,
+   "price_now": 31.8,
    "zone": "sell",
    "buy_below": 14.16,
    "sell_above": 24.25,
@@ -330,14 +384,14 @@
    "flips": 2,
    "avg_net_pct": 55.4,
    "median_hold_days": 96.0,
-   "days_between_lows": 58,
+   "days_between_lows": 53.5,
    "type": "Weapon Skin",
-   "spread_pct": 1.08,
+   "spread_pct": 17.92,
    "buy": null
   },
   {
    "item": "M4 \"PRO\"",
-   "price_now": 28.47,
+   "price_now": 26.99,
    "zone": "sell",
    "buy_below": 16.46,
    "sell_above": 20.5,
@@ -350,12 +404,12 @@
    "median_hold_days": 27.0,
    "days_between_lows": 123,
    "type": "Weapon Skin",
-   "spread_pct": 12.19,
+   "spread_pct": 11.34,
    "buy": null
   },
   {
    "item": "M40 \"Grip\" StatTrack",
-   "price_now": 14.2,
+   "price_now": 14.55,
    "zone": "sell",
    "buy_below": 9.77,
    "sell_above": 12.83,
@@ -368,12 +422,12 @@
    "median_hold_days": 29,
    "days_between_lows": 70,
    "type": "Weapon Skin",
-   "spread_pct": 18.31,
+   "spread_pct": 11.13,
    "buy": null
   },
   {
    "item": "MAC10 \"Noxious\" StatTrack",
-   "price_now": 14.0,
+   "price_now": 14.89,
    "zone": "sell",
    "buy_below": 5.63,
    "sell_above": 8.1,
@@ -386,7 +440,7 @@
    "median_hold_days": 87.0,
    "days_between_lows": 111,
    "type": "Weapon Skin",
-   "spread_pct": 18.93,
+   "spread_pct": 19.95,
    "buy": null
   },
   {
@@ -404,12 +458,12 @@
    "median_hold_days": 46.0,
    "days_between_lows": 76.5,
    "type": "Weapon Skin",
-   "spread_pct": 14.63,
+   "spread_pct": 17.51,
    "buy": null
   },
   {
    "item": "MP7 \"Revival\"",
-   "price_now": 73.99,
+   "price_now": 78.76,
    "zone": "sell",
    "buy_below": 26.2,
    "sell_above": 31.91,
@@ -422,12 +476,12 @@
    "median_hold_days": 6,
    "days_between_lows": 57.5,
    "type": "Weapon Skin",
-   "spread_pct": 6.74,
+   "spread_pct": 9.85,
    "buy": null
   },
   {
    "item": "MP7 \"Space Blaster\"",
-   "price_now": 58.0,
+   "price_now": 58.97,
    "zone": "sell",
    "buy_below": 16.28,
    "sell_above": 24.05,
@@ -440,12 +494,12 @@
    "median_hold_days": 80.5,
    "days_between_lows": 62,
    "type": "Weapon Skin",
-   "spread_pct": 7.91,
+   "spread_pct": 4.53,
    "buy": null
   },
   {
    "item": "P90 \"Oracle\" Stattrack",
-   "price_now": 13.79,
+   "price_now": 13.97,
    "zone": "sell",
    "buy_below": 9.57,
    "sell_above": 12.7,
@@ -458,7 +512,7 @@
    "median_hold_days": 67.0,
    "days_between_lows": 70.5,
    "type": "Weapon Skin",
-   "spread_pct": 18.85,
+   "spread_pct": 19.69,
    "buy": null
   },
   {
@@ -476,13 +530,13 @@
    "median_hold_days": 33,
    "days_between_lows": 93.0,
    "type": "Weapon Skin",
-   "spread_pct": 12.03,
+   "spread_pct": 12.17,
    "buy": null
   },
   {
    "item": "SPAS \"Eternal Flow\" StatTrack",
-   "price_now": 9.89,
-   "zone": "sell",
+   "price_now": 8.15,
+   "zone": "mid",
    "buy_below": 6.6,
    "sell_above": 8.87,
    "typical_low": 6.0,
@@ -494,7 +548,7 @@
    "median_hold_days": 18,
    "days_between_lows": 58.5,
    "type": "Weapon Skin",
-   "spread_pct": 18.4,
+   "spread_pct": 0.12,
    "buy": null
   },
   {
@@ -517,7 +571,7 @@
   },
   {
    "item": "SPAS \"Griffin\" StatTrack",
-   "price_now": 13.0,
+   "price_now": 13.27,
    "zone": "mid",
    "buy_below": 12.1,
    "sell_above": 15.03,
@@ -530,12 +584,12 @@
    "median_hold_days": 46,
    "days_between_lows": 52.5,
    "type": "Weapon Skin",
-   "spread_pct": 16.85,
+   "spread_pct": 18.24,
    "buy": null
   },
   {
    "item": "Sticker \"-28\"",
-   "price_now": 40.0,
+   "price_now": 39.0,
    "zone": "strong",
    "buy_below": 51.98,
    "sell_above": 78.18,
@@ -548,16 +602,16 @@
    "median_hold_days": 38.5,
    "days_between_lows": 78,
    "type": "Sticker",
-   "spread_pct": 14.5,
+   "spread_pct": 12.74,
    "buy": {
-    "below_trend_pct": 7.0,
-    "upside_net_pct": 56.4,
+    "below_trend_pct": 9.3,
+    "upside_net_pct": 60.4,
     "broken": false
    }
   },
   {
    "item": "Sticker \"AWM Master\"",
-   "price_now": 7.12,
+   "price_now": 6.0,
    "zone": "strong",
    "buy_below": 8.14,
    "sell_above": 11.15,
@@ -570,16 +624,16 @@
    "median_hold_days": 29,
    "days_between_lows": 116.5,
    "type": "Sticker",
-   "spread_pct": 15.87,
+   "spread_pct": 0.17,
    "buy": {
-    "below_trend_pct": 1.7,
-    "upside_net_pct": 25.3,
+    "below_trend_pct": 17.1,
+    "upside_net_pct": 48.7,
     "broken": false
    }
   },
   {
    "item": "Sticker \"Bloodthirsty\"",
-   "price_now": 7.0,
+   "price_now": 8.0,
    "zone": "strong",
    "buy_below": 8.68,
    "sell_above": 13.32,
@@ -592,16 +646,16 @@
    "median_hold_days": 24.5,
    "days_between_lows": 109.5,
    "type": "Sticker",
-   "spread_pct": 5.71,
+   "spread_pct": 17.12,
    "buy": {
-    "below_trend_pct": 12.5,
-    "upside_net_pct": 52.2,
+    "below_trend_pct": 0.0,
+    "upside_net_pct": 33.2,
     "broken": false
    }
   },
   {
    "item": "Sticker \"Dragon\"",
-   "price_now": 3665.0,
+   "price_now": 3587.99,
    "zone": "mid",
    "buy_below": 2915.0,
    "sell_above": 4229.1,
@@ -614,7 +668,7 @@
    "median_hold_days": 74,
    "days_between_lows": 98.0,
    "type": "Sticker",
-   "spread_pct": 15.41,
+   "spread_pct": 10.79,
    "buy": null
   },
   {
@@ -632,7 +686,7 @@
    "median_hold_days": 100,
    "days_between_lows": 101.0,
    "type": "Sticker",
-   "spread_pct": 18.42,
+   "spread_pct": 15.68,
    "buy": {
     "below_trend_pct": 2.1,
     "upside_net_pct": 27.6,
@@ -640,8 +694,30 @@
    }
   },
   {
+   "item": "Sticker \"Headshot Zone\"",
+   "price_now": 15.99,
+   "zone": "strong",
+   "buy_below": 17.89,
+   "sell_above": 25.2,
+   "typical_low": 16.26,
+   "typical_high": 28.0,
+   "swing_x": 1.6,
+   "swings_18mo": 5,
+   "flips": 3,
+   "avg_net_pct": 29.8,
+   "median_hold_days": 65,
+   "days_between_lows": 76.5,
+   "type": "Sticker",
+   "spread_pct": 18.2,
+   "buy": {
+    "below_trend_pct": 6.7,
+    "upside_net_pct": 26.1,
+    "broken": false
+   }
+  },
+  {
    "item": "Sticker \"Nice Skill\"",
-   "price_now": 16.54,
+   "price_now": 16.5,
    "zone": "mid",
    "buy_below": 14.3,
    "sell_above": 21.14,
@@ -654,12 +730,30 @@
    "median_hold_days": 96,
    "days_between_lows": 124.5,
    "type": "Sticker",
-   "spread_pct": 9.61,
+   "spread_pct": 20.85,
+   "buy": null
+  },
+  {
+   "item": "Sticker \"Nice Skill\" Color",
+   "price_now": 75.0,
+   "zone": "mid",
+   "buy_below": 68.2,
+   "sell_above": 99.0,
+   "typical_low": 62.0,
+   "typical_high": 110.0,
+   "swing_x": 1.57,
+   "swings_18mo": 5,
+   "flips": 3,
+   "avg_net_pct": 30.6,
+   "median_hold_days": 60,
+   "days_between_lows": 63.0,
+   "type": "Sticker",
+   "spread_pct": 9.76,
    "buy": null
   },
   {
    "item": "Sticker \"PRO\"",
-   "price_now": 17.59,
+   "price_now": 17.0,
    "zone": "buy",
    "buy_below": 17.88,
    "sell_above": 24.75,
@@ -672,16 +766,38 @@
    "median_hold_days": 45,
    "days_between_lows": 84,
    "type": "Sticker",
-   "spread_pct": 7.62,
+   "spread_pct": 17.65,
    "buy": {
-    "below_trend_pct": -11.7,
-    "upside_net_pct": 12.6,
+    "below_trend_pct": -7.9,
+    "upside_net_pct": 16.5,
+    "broken": false
+   }
+  },
+  {
+   "item": "Sticker \"Reforged\" Silver",
+   "price_now": 8.0,
+   "zone": "strong",
+   "buy_below": 9.62,
+   "sell_above": 12.57,
+   "typical_low": 8.75,
+   "typical_high": 13.97,
+   "swing_x": 1.5,
+   "swings_18mo": 5,
+   "flips": 5,
+   "avg_net_pct": 18.0,
+   "median_hold_days": 14,
+   "days_between_lows": 100.0,
+   "type": "Sticker",
+   "spread_pct": 11.37,
+   "buy": {
+    "below_trend_pct": 27.2,
+    "upside_net_pct": 25.7,
     "broken": false
    }
   },
   {
    "item": "Sticker \"Samurai\"",
-   "price_now": 2150.0,
+   "price_now": 2129.99,
    "zone": "mid",
    "buy_below": 1870.0,
    "sell_above": 3060.0,
@@ -694,12 +810,12 @@
    "median_hold_days": 69,
    "days_between_lows": 117.0,
    "type": "Sticker",
-   "spread_pct": 16.03,
+   "spread_pct": 10.8,
    "buy": null
   },
   {
    "item": "Sticker \"Strike\" Color",
-   "price_now": 19.5,
+   "price_now": 19.7,
    "zone": "buy",
    "buy_below": 19.8,
    "sell_above": 28.08,
@@ -712,16 +828,16 @@
    "median_hold_days": 66,
    "days_between_lows": 124.5,
    "type": "Sticker",
-   "spread_pct": 17.85,
+   "spread_pct": 19.9,
    "buy": {
-    "below_trend_pct": 1.0,
-    "upside_net_pct": 15.2,
+    "below_trend_pct": 0.0,
+    "upside_net_pct": 14.0,
     "broken": false
    }
   },
   {
    "item": "UMP45 \"Cerberus\" StatTrack",
-   "price_now": 31.0,
+   "price_now": 32.0,
    "zone": "sell",
    "buy_below": 19.19,
    "sell_above": 23.8,
@@ -732,14 +848,14 @@
    "flips": 4,
    "avg_net_pct": 18.5,
    "median_hold_days": 32.5,
-   "days_between_lows": 46,
+   "days_between_lows": 46.5,
    "type": "Weapon Skin",
-   "spread_pct": 0.32,
+   "spread_pct": 4.0,
    "buy": null
   },
   {
    "item": "UMP45 \"Geometric\"",
-   "price_now": 8.66,
+   "price_now": 8.73,
    "zone": "mid",
    "buy_below": 6.6,
    "sell_above": 9.0,
@@ -752,12 +868,12 @@
    "median_hold_days": 22,
    "days_between_lows": 50,
    "type": "Weapon Skin",
-   "spread_pct": 15.94,
+   "spread_pct": 18.67,
    "buy": null
   },
   {
    "item": "UMP45 \"Shark\"",
-   "price_now": 26.48,
+   "price_now": 25.44,
    "zone": "sell",
    "buy_below": 15.95,
    "sell_above": 20.25,
@@ -770,12 +886,12 @@
    "median_hold_days": 13,
    "days_between_lows": 55.5,
    "type": "Weapon Skin",
-   "spread_pct": 19.83,
+   "spread_pct": 16.08,
    "buy": null
   },
   {
    "item": "UMP45 \"Shark\" StatTrack",
-   "price_now": 105.0,
+   "price_now": 106.0,
    "zone": "sell",
    "buy_below": 64.9,
    "sell_above": 87.68,
@@ -788,12 +904,12 @@
    "median_hold_days": 28.5,
    "days_between_lows": 98.5,
    "type": "Weapon Skin",
-   "spread_pct": 15.19,
+   "spread_pct": 16.11,
    "buy": null
   },
   {
    "item": "VAL \"Night City\" StatTrack",
-   "price_now": 200.0,
+   "price_now": 204.0,
    "zone": "sell",
    "buy_below": 106.66,
    "sell_above": 165.06,
@@ -806,12 +922,12 @@
    "median_hold_days": 98.5,
    "days_between_lows": 90,
    "type": "Weapon Skin",
-   "spread_pct": 14.0,
+   "spread_pct": 15.55,
    "buy": null
   },
   {
    "item": "MP5 \"Blueprint\" StatTrack",
-   "price_now": 185.0,
+   "price_now": 219.99,
    "zone": "sell",
    "buy_below": 115.5,
    "sell_above": 162.0,
@@ -824,12 +940,12 @@
    "median_hold_days": 88,
    "days_between_lows": 95,
    "type": "Weapon Skin",
-   "spread_pct": 13.48,
+   "spread_pct": 22.7,
    "buy": null
   },
   {
    "item": "FN \"FAL\" Astral Rift",
-   "price_now": 51.99,
+   "price_now": 52.52,
    "zone": "sell",
    "buy_below": 25.3,
    "sell_above": 35.9,
@@ -842,12 +958,34 @@
    "median_hold_days": 58,
    "days_between_lows": 97,
    "type": "Weapon Skin",
-   "spread_pct": 15.37,
+   "spread_pct": 14.26,
    "buy": null
   },
   {
+   "item": "Charm \"4 Years\" Silver",
+   "price_now": 25.34,
+   "zone": "buy",
+   "buy_below": 26.17,
+   "sell_above": 33.3,
+   "typical_low": 23.79,
+   "typical_high": 37.0,
+   "swing_x": 1.57,
+   "swings_18mo": 9,
+   "flips": 10,
+   "avg_net_pct": 20.6,
+   "median_hold_days": 10.5,
+   "days_between_lows": 42.0,
+   "type": "Charm",
+   "spread_pct": 7.62,
+   "buy": {
+    "below_trend_pct": -2.2,
+    "upside_net_pct": 5.1,
+    "broken": false
+   }
+  },
+  {
    "item": "P90 \"Clash\" StatTrack",
-   "price_now": 29.99,
+   "price_now": 32.99,
    "zone": "sell",
    "buy_below": 20.9,
    "sell_above": 26.61,
@@ -860,12 +998,12 @@
    "median_hold_days": 10,
    "days_between_lows": 66,
    "type": "Weapon Skin",
-   "spread_pct": 17.27,
+   "spread_pct": 19.22,
    "buy": null
   },
   {
    "item": "M40 \"Northern Lights\"",
-   "price_now": 41.79,
+   "price_now": 43.99,
    "zone": "sell",
    "buy_below": 17.04,
    "sell_above": 23.51,
@@ -878,12 +1016,12 @@
    "median_hold_days": 66,
    "days_between_lows": 61.5,
    "type": "Weapon Skin",
-   "spread_pct": 18.38,
+   "spread_pct": 20.03,
    "buy": null
   },
   {
    "item": "Charm \"Count Paperakula\"",
-   "price_now": 23.0,
+   "price_now": 24.34,
    "zone": "mid",
    "buy_below": 19.64,
    "sell_above": 27.41,
@@ -896,12 +1034,34 @@
    "median_hold_days": 56,
    "days_between_lows": 66.5,
    "type": "Charm",
-   "spread_pct": 15.04,
+   "spread_pct": 17.83,
    "buy": null
   },
   {
+   "item": "Charm \"Compass\"",
+   "price_now": 16.99,
+   "zone": "strong",
+   "buy_below": 21.34,
+   "sell_above": 29.25,
+   "typical_low": 19.4,
+   "typical_high": 32.5,
+   "swing_x": 1.88,
+   "swings_18mo": 8,
+   "flips": 8,
+   "avg_net_pct": 36.2,
+   "median_hold_days": 10.0,
+   "days_between_lows": 51,
+   "type": "Charm",
+   "spread_pct": 17.01,
+   "buy": {
+    "below_trend_pct": 5.0,
+    "upside_net_pct": 37.7,
+    "broken": false
+   }
+  },
+  {
    "item": "VAL \"Solstice\"",
-   "price_now": 38.65,
+   "price_now": 41.97,
    "zone": "sell",
    "buy_below": 17.05,
    "sell_above": 23.08,
@@ -914,12 +1074,12 @@
    "median_hold_days": 40,
    "days_between_lows": 69.5,
    "type": "Weapon Skin",
-   "spread_pct": 18.29,
+   "spread_pct": 16.54,
    "buy": null
   },
   {
    "item": "MP7 \"Fright\"",
-   "price_now": 20.49,
+   "price_now": 20.0,
    "zone": "sell",
    "buy_below": 14.09,
    "sell_above": 17.68,
@@ -932,12 +1092,12 @@
    "median_hold_days": 33.0,
    "days_between_lows": 56,
    "type": "Weapon Skin",
-   "spread_pct": 16.98,
+   "spread_pct": 14.8,
    "buy": null
   },
   {
    "item": "Charm \"Fireborn\" Silver",
-   "price_now": 11.97,
+   "price_now": 12.93,
    "zone": "mid",
    "buy_below": 11.21,
    "sell_above": 16.15,
@@ -950,12 +1110,12 @@
    "median_hold_days": 87,
    "days_between_lows": 103.0,
    "type": "Charm",
-   "spread_pct": 14.29,
+   "spread_pct": 19.64,
    "buy": null
   },
   {
    "item": "Charm \"Frost Shuriken\"",
-   "price_now": 10.0,
+   "price_now": 11.35,
    "zone": "sell",
    "buy_below": 7.7,
    "sell_above": 9.96,
@@ -968,12 +1128,12 @@
    "median_hold_days": 63,
    "days_between_lows": 77,
    "type": "Charm",
-   "spread_pct": 6.4,
+   "spread_pct": 19.21,
    "buy": null
   },
   {
    "item": "Akimbo Uzi \"Spray\"",
-   "price_now": 8.0,
+   "price_now": 9.0,
    "zone": "mid",
    "buy_below": 7.08,
    "sell_above": 9.61,
@@ -984,14 +1144,14 @@
    "flips": 5,
    "avg_net_pct": 20.6,
    "median_hold_days": 28,
-   "days_between_lows": 96,
+   "days_between_lows": 71.5,
    "type": "Weapon Skin",
-   "spread_pct": 5.0,
+   "spread_pct": 16.67,
    "buy": null
   },
   {
    "item": "Charm \"Candy Cane\"",
-   "price_now": 13.0,
+   "price_now": 12.52,
    "zone": "sell",
    "buy_below": 8.8,
    "sell_above": 11.7,
@@ -1004,12 +1164,12 @@
    "median_hold_days": 218.5,
    "days_between_lows": 101.0,
    "type": "Charm",
-   "spread_pct": 18.92,
+   "spread_pct": 15.42,
    "buy": null
   },
   {
    "item": "Sticker \"Iron Force\"",
-   "price_now": 7.18,
+   "price_now": 7.45,
    "zone": "mid",
    "buy_below": 6.6,
    "sell_above": 9.0,
@@ -1022,12 +1182,12 @@
    "median_hold_days": 92.5,
    "days_between_lows": 107.0,
    "type": "Sticker",
-   "spread_pct": 19.22,
+   "spread_pct": 20.13,
    "buy": null
   },
   {
    "item": "Charm \"Mask of Control\"",
-   "price_now": 8.95,
+   "price_now": 8.39,
    "zone": "sell",
    "buy_below": 5.56,
    "sell_above": 8.15,
@@ -1036,11 +1196,11 @@
    "swing_x": 1.54,
    "swings_18mo": 7,
    "flips": 4,
-   "avg_net_pct": 43.0,
+   "avg_net_pct": 41.0,
    "median_hold_days": 69.0,
    "days_between_lows": 64.0,
    "type": "Charm",
-   "spread_pct": 0.78,
+   "spread_pct": 15.26,
    "buy": null
   }
  ]
