@@ -108,5 +108,60 @@
   "posted": false,
   "market_7d": 0.0799,
   "status": "open"
+ },
+ {
+  "item": "Sticker \"Bloodthirsty\"",
+  "at": "2027-01-01T19:23:02.484725+00:00",
+  "price": 7.0,
+  "buy": 8.68,
+  "sell": 13.32,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.0783,
+  "status": "open"
+ },
+ {
+  "item": "Chibi \"Crunch\"",
+  "at": "2027-01-01T19:23:02.484725+00:00",
+  "price": 70.0,
+  "buy": 77.0,
+  "sell": 105.3,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.0783,
+  "status": "open"
+ },
+ {
+  "item": "Sticker \"Nice Skill\"",
+  "at": "2027-01-01T19:23:02.484725+00:00",
+  "price": 13.0,
+  "buy": 14.3,
+  "sell": 21.14,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.0783,
+  "status": "open"
+ },
+ {
+  "item": "Sticker \"Iron Force\"",
+  "at": "2027-01-01T19:23:02.484725+00:00",
+  "price": 6.0,
+  "buy": 6.6,
+  "sell": 9.0,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.0783,
+  "status": "open"
+ },
+ {
+  "item": "Charm \"Hourglass\"",
+  "at": "2027-01-01T19:23:02.484725+00:00",
+  "price": 9.0,
+  "buy": 9.89,
+  "sell": 14.4,
+  "level": "buy",
+  "posted": false,
+  "market_7d": 0.0783,
+  "status": "open"
  }
 ]
