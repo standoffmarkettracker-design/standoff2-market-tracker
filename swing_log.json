@@ -86,5 +86,27 @@
   "posted": false,
   "market_7d": 0.08,
   "status": "open"
+ },
+ {
+  "item": "Sticker \"PRO\"",
+  "at": "2027-01-01T14:17:18.486783+00:00",
+  "price": 12.99,
+  "buy": 17.88,
+  "sell": 24.75,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.0799,
+  "status": "open"
+ },
+ {
+  "item": "Sticker \"1tapp\" Major 2024",
+  "at": "2027-01-01T14:17:18.486783+00:00",
+  "price": 141.0,
+  "buy": 141.9,
+  "sell": 182.25,
+  "level": "buy",
+  "posted": false,
+  "market_7d": 0.0799,
+  "status": "open"
  }
 ]
