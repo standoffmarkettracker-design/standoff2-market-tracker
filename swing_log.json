@@ -42,5 +42,49 @@
   "posted": false,
   "market_7d": 0.1125,
   "status": "open"
+ },
+ {
+  "item": "M40 \"Monster\"",
+  "at": "2027-01-01T04:52:59.143410+00:00",
+  "price": 21997.0,
+  "buy": 31892.3,
+  "sell": 38699.1,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.08,
+  "status": "open"
+ },
+ {
+  "item": "Sticker \"Entry Kill\"",
+  "at": "2027-01-01T04:52:59.143410+00:00",
+  "price": 35.0,
+  "buy": 38.5,
+  "sell": 60.63,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.08,
+  "status": "open"
+ },
+ {
+  "item": "Sticker \"Strike\" Color",
+  "at": "2027-01-01T04:52:59.143410+00:00",
+  "price": 18.0,
+  "buy": 19.8,
+  "sell": 28.08,
+  "level": "strong",
+  "posted": true,
+  "market_7d": 0.08,
+  "status": "open"
+ },
+ {
+  "item": "Charm \"Daruma\"",
+  "at": "2027-01-01T04:52:59.143410+00:00",
+  "price": 23.0,
+  "buy": 24.2,
+  "sell": 30.92,
+  "level": "buy",
+  "posted": false,
+  "market_7d": 0.08,
+  "status": "open"
  }
 ]
