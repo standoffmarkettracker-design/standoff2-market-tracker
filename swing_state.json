@@ -1,7 +1,7 @@
 {
  "holdings": {},
  "last_digest": "2027-01-01",
- "updated": "2027-01-01T23:22:22.750517+00:00",
+ "updated": "2027-01-02T04:22:13.785644+00:00",
  "watch": [
   "AKR12 \"Mimicry\"",
   "Akimbo Uzi \"Spray\"",
@@ -73,7 +73,7 @@
   "Sticker \"Samurai\"",
   "Sticker \"Strike\" Color",
   "Sticker \"Sushi\" Color",
-  "Sticker \"chipaa\" Major 2024",
+  "Sticker \"Voidhound\" Color",
   "UMP45 \"Cerberus\" StatTrack",
   "UMP45 \"Geometric\"",
   "UMP45 \"Shark\"",
@@ -96,7 +96,7 @@
   "F/S \"Vines\"": "sell",
   "FAMAS \"Hull\"": "sell",
   "FAMAS \"Hull\" StatTrack": "sell",
-  "FAMAS \"Oxide\" StatTrack": "sell",
+  "FAMAS \"Oxide\" StatTrack": "mid",
   "Graffiti \"Bite\" Packed": "sell",
   "Graffiti \"Mad Bullet\" Packed": "mid",
   "M4 \"Lizard\"": "sell",
@@ -113,7 +113,7 @@
   "SPAS \"Griffin\" StatTrack": "mid",
   "Sticker \"-28\"": "strong",
   "Sticker \"AWM Master\"": "strong",
-  "Sticker \"Bloodthirsty\"": "strong",
+  "Sticker \"Bloodthirsty\"": "buy",
   "Sticker \"Dragon\"": "mid",
   "Sticker \"Entry Kill\"": "buy",
   "Sticker \"Nice Skill\"": "buy",
@@ -129,7 +129,7 @@
   "FN \"FAL\" Astral Rift": "sell",
   "P90 \"Clash\" StatTrack": "sell",
   "M40 \"Northern Lights\"": "sell",
-  "Charm \"Count Paperakula\"": "mid",
+  "Charm \"Count Paperakula\"": "sell",
   "VAL \"Solstice\"": "sell",
   "MP7 \"Fright\"": "sell",
   "Charm \"Fireborn\" Silver": "mid",
@@ -142,7 +142,7 @@
   "Charm \"Prey\" Silver": "sell",
   "Charm \"Wrench\"": "mid",
   "Sticker \"Headshot Zone\"": "strong",
-  "Charm \"4 Years\" Silver": "strong",
+  "Charm \"4 Years\" Silver": "buy",
   "Charm \"Compass\"": "strong",
   "M40 \"Monster\"": "strong",
   "FAMAS \"Feral\"": "sell",
@@ -154,11 +154,11 @@
   "Charm \"Hourglass\"": "mid",
   "Graffiti \"Fail\" Packed": "mid",
   "Sticker \"1tapp\" Major 2024": "buy",
-  "Sticker \"chipaa\" Major 2024": "sell",
   "Charm \"Insectoid\"": "sell",
   "Sticker \"Reforged\" Silver": "mid",
   "Sticker \"Sushi\" Color": "sell",
-  "Charm \"4 Years\" Gold": "buy"
+  "Charm \"4 Years\" Gold": "mid",
+  "Sticker \"Voidhound\" Color": "strong"
  },
  "last_alert": {
   "Akimbo Uzi \"Toco\"|sell": "2026-12-31T23:16:06.502782+00:00",
@@ -190,7 +190,9 @@
   "Charm \"Golden Ball\"|sell": "2027-01-01T23:22:22.750517+00:00",
   "Charm \"Insectoid\"|sell": "2027-01-01T23:22:22.750517+00:00",
   "Charm \"4 Years\" Gold|buy": "2027-01-01T23:22:22.750517+00:00",
-  "Charm \"4 Years\" Silver|strong": "2027-01-01T23:22:22.750517+00:00"
+  "Charm \"4 Years\" Silver|strong": "2027-01-01T23:22:22.750517+00:00",
+  "Sticker \"Voidhound\" Color|strong": "2027-01-02T04:22:13.785644+00:00",
+  "Charm \"Count Paperakula\"|sell": "2027-01-02T04:22:13.785644+00:00"
  },
  "last_report": "2026-12-28"
 }
